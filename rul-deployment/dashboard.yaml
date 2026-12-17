@@ -1,0 +1,26 @@
+apiVersion: datasance.com/v3
+kind: Microservice
+metadata:
+  name: rul-dashboard
+spec:
+  application: inference
+  agent:
+    name: edge-4
+  images:
+    registry: 1
+    amd64: docker.io/accalik/industrial-dashboard:1.0.3
+  natsConfig:
+    natsAccess: true
+  container:
+    env:
+      - key: GROUP_ID
+        value: "3"
+    ports:
+      - internal: 8080
+        external: 8085
+        protocol: tcp
+  serviceAccount:
+    roleRef:
+      kind: Role
+      name: inference-user
+  schedule: 50

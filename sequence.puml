@@ -1,0 +1,66 @@
+@startuml Diagram
+
+title Workflow
+
+actor User
+
+box "edge-x" #LightBlue
+    participant "Dashboard" as D
+end box
+
+participant "Nats" as N
+
+box "lab-raspi" #Wheat
+    participant "Microservice-A" as A
+    participant "Microservice-B" as B
+    participant "ONNX-Server" as O
+end box
+
+box "lab-edge" #LightGreen
+    participant "Microservice-LLAMA Server" as L
+end box
+
+loop Continious Machine Monitoring
+    A -> A: Get sensory information
+    A ->> N: Publish machine data
+
+    N ->> D: Deliver machine data
+    N ->> B: Deliver machine data
+
+    B -> O: REST inference request
+    O --> B: Prediction
+
+    B ->> N: Publish prediction
+    N ->> D: Deliver prediction
+
+    alt Failure Detected
+        B -> L: REST interpretation request
+        L --> B: Interpretation
+        B -> B: Update chat context
+        B ->> N: Publish interpretation
+        N ->> D: Deliver interpretation
+    end
+
+else Interactive User Communication
+    loop User Chat Session
+        User -> D: Submit question
+        D ->> N: Publish chat request
+        N ->> B: Deliver chat request
+
+        B -> B: Retrieve machine context
+        B -> B: Retrieve chat history
+        B -> B: Construct contextual prompt
+
+        B -> L: Submit contextual prompt
+        L --> B: Generated answer
+
+        B -> B: Update chat history
+
+        B ->> N: Publish chat repsonse
+        N ->> D: Deliver chat repsonse
+
+        D --> User: Display answer
+    end
+end
+
+@enduml

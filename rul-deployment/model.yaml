@@ -1,0 +1,10 @@
+apiVersion: datasance.com/v3
+kind: Model
+metadata:
+  name: rul-predictor
+  namespace: pot-demo
+spec:
+  repo: accalik/rul-predictor
+  revision: 1.0.0
+  registry: remote
+  format: onnx

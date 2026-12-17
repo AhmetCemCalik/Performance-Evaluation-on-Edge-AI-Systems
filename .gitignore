@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.creds
+*.key
+
+# Build and benchmark artifacts
+build/
+dist/
+*.log
+benchmarks/results/
+
+# Large binary artifacts
+*.gguf
+*.onnx
+*.pkl
+*.joblib
+
+# Local datasets
+PdM_*.csv
