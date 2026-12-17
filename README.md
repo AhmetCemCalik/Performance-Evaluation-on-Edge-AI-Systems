@@ -19,6 +19,13 @@ The project includes:
 
 ---
 
+### Standalone LLM evaluation
+
+The optional CPU llama.cpp server and streaming FastAPI gateway run independently of
+the predictive-maintenance pipeline. Start with [local setup and model selection](docs/llm-setup.md),
+then see the [0.5B and 3B CPU comparison](docs/llm-benchmarking.md) and the
+[draft deployment guide](docs/llm-deployment.md). Review each draft individually before use.
+
 ### Dataset
 
 The producer reads `PdM_telemetry.csv`, `PdM_machines.csv` and `PdM_errors.csv` from

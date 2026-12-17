@@ -1,0 +1,8 @@
+fastapi==0.128.8
+pydantic==2.13.5
+httpx==0.28.1
+uvicorn==0.39.0
+psutil==7.2.2
+nats-py[nkeys]==2.17.0
+nkeys==0.2.1
+anyio==4.12.1
