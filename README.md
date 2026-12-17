@@ -21,11 +21,38 @@ The project includes:
 
 ### Dataset
 
-The dataset used in this project is available on Kaggle:
+The producer reads `PdM_telemetry.csv`, `PdM_machines.csv` and `PdM_errors.csv` from
+the repository root. Git tracks the two small tables and the notebook's
+`PdM_failures.csv`. Keep the full telemetry file locally for the 100-machine replay.
 
-https://www.kaggle.com/datasets/arnabbiswas1/microsoft-azure-predictive-maintenance?select=PdM_errors.csv
+Before building the producer in a fresh checkout, extract `PdM_telemetry.csv` from
+the [Microsoft Azure Predictive Maintenance dataset on Kaggle](https://www.kaggle.com/datasets/arnabbiswas1/microsoft-azure-predictive-maintenance)
+into the repository root. Alternatively, in a clone with the project's full
+history, restore the exact baseline file from the repository root with
 
-(Note: Because of it's large size, the dataset “PdM_telemetry.csv” contained in this repository is a smaller subset of the original dataset. The complete dataset (on which the random forest model was trained) is available at the specified Kaggle link.) 
+```sh
+test -e PdM_telemetry.csv || git restore --source=8c3db4e653b44520aaa2f930b2a59fe94b72dd51 --worktree -- PdM_telemetry.csv
+shasum -a 256 PdM_telemetry.csv
+```
+
+The baseline has 876,100 data rows and SHA-256
+`d957f3c45bb83416b716600da8cffd72f4b6961db89867d9696ad19f7cb1bd4e`.
+Use the local repository root (`.`) as the Docker build context for all three images.
+
+### Model artifacts
+
+Datasance uses the remote model `accalik/rul-predictor` at revision `1.0.0`
+specified in `rul-deployment/model.yaml`. The processor image copies
+`rul_features.json` and calls the inference engine. None of the three Dockerfiles
+copies model weights.
+
+For local model packaging, place a trusted copy of the matching ONNX export at
+`rul-deployment/models/rul-predictor/1/model.onnx`. The baseline `rul_model.onnx`
+and this file share SHA-256
+`7173d84aadf10bbae740a9fd92b991fd33805374d14db98c56f7e41104f8614d`.
+Keep the original exports in artifact storage if exact reproduction is needed.
+The training notebook can generate new `rul_model.joblib` and `rul_model.onnx`
+files. Retraining can produce different weights.
 
 ---
 

@@ -1,28 +1,79 @@
-# Python
+# macOS, local editor settings and notebook checkpoints
+.DS_Store
+/.vscode/settings.json
+.idea/
+.ipynb_checkpoints/
+*.swp
+*~
+
+# Python environments and caches
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
+env/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
 
-# Secrets
+# Local configuration and credentials
 .env
 .env.*
 !.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
 *.creds
+*.nkey
+*.nk
+*.jwt
 *.key
+*.pem
+*.p12
+*.pfx
+/.aws/
+/.kube/
+/secrets/
+/credentials.json
+/secrets.json
+/config.local.*
+!/config.local.example.*
 
-# Build and benchmark artifacts
+# Build outputs, logs and temporary files
 build/
 dist/
+*.egg-info/
+node_modules/
 *.log
-benchmarks/results/
+*.log.*
+*.tmp
+logs/
+/tmp/
 
-# Large binary artifacts
+# Generated test and benchmark results
+.coverage
+.coverage.*
+htmlcov/
+.benchmarks/
+benchmarks/results/
+benchmarks/reports/
+/benchmark_results/
+/reports/generated/
+
+# Local model artifacts
 *.gguf
 *.onnx
+*.onnx.data
 *.pkl
 *.joblib
 
-# Local datasets
-PdM_*.csv
+# Local datasets. Keep the small producer and training inputs in Git.
+/PdM_*.csv
+!/PdM_machines.csv
+!/PdM_errors.csv
+!/PdM_failures.csv
+/reduced/PdM_*.csv
