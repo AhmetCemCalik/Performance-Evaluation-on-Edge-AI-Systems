@@ -128,4 +128,10 @@ For a new run, keep the archived output paths untouched. Use the matching [histo
 
 ## Acknowledgements and licensing
 
-Credit to the upstream project, dataset contributors, Qwen, llama.cpp, ONNX Runtime, NATS and Datasance. The 3B artifact uses the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/blob/7dabda4d13d513e3e842b20f0d435c732f172cbe/LICENSE). The 0.5B and 7B entries record Apache-2.0. Check each artifact’s terms before reuse. No upstream project license file was found in the available history. Confirm code and dataset redistribution rights separately before public release.
+This project builds upon the original [Random Forest Regression for Predictive Maintenance](https://github.com/raphaelgebel/Random-Forest-Regression-for-Predictive-Maintenance) project by Raphael Gebel and the Microsoft Azure Predictive Maintenance dataset.
+
+Acknowledgements are extended to Datasance for its infrastructure and technical support, and to the contributors of Qwen, llama.cpp, ONNX Runtime and NATS.
+
+The Qwen2.5-3B model is subject to the Qwen Research License, while the Qwen2.5-0.5B and Qwen2.5-7B models are distributed under Apache 2.0.
+
+Third-party code, datasets and model artifacts remain subject to their respective licensing terms. No explicit license was identified in the original upstream project.
