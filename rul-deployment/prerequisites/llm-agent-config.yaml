@@ -1,0 +1,8 @@
+apiVersion: datasance.com/v3
+kind: AgentConfig
+metadata:
+  name: edge-4
+  tags:
+    - 'service.iofog.org/tag: cpp'
+    - 'service.iofog.org/tag: industrial-llm'
+spec: {}

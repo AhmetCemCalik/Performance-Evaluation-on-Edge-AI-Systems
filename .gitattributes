@@ -1,0 +1,11 @@
+# Preserve measured bytes and upstream input checksums across checkout platforms.
+/benchmarks/results/llm/** -text
+/benchmarks/llm/industrial-v1.json -text
+/docs/evaluation/** -text
+/docs/diagrams/** -text
+/PdM_*.csv -text
+/rul_prediction_random_forest.ipynb -text
+/rul_features.json -text
+/llm/profiles.tsv -text
+/rul-deployment/models/** -text
+*.sh text eol=lf

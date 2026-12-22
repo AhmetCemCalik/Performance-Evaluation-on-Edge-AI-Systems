@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!dashboard/
+dashboard/**
+!dashboard/*.py
+!dashboard/static/
+dashboard/static/**
+!dashboard/static/index.html
+!dashboard/static/*.js
+!dashboard/static/*.css

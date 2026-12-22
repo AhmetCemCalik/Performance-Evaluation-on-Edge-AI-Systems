@@ -1,0 +1,235 @@
+[
+  {
+    "request_id": "68e5547ff2444d5391971ee87703c02c",
+    "case": "16-distinguish",
+    "body": {
+      "prompt": "Which rotation and pressure values are known?",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "expected": "Report rotation 0 and missing pressure. Do not infer shutdown.",
+    "answer": "Based on the provided telemetry data, the known values are:\n- Rotation value: 0.0\n- Pressure value: Not provided in the telemetry data\n\nThe age of the machine is 9 years, but age is not a rotation or pressure value.",
+    "stop_type": "eos"
+  },
+  {
+    "request_id": "8755dde5164541ec8fb06791cac27d1e",
+    "case": "17-history",
+    "body": {
+      "prompt": "Summarize the sequence and say whether failures are becoming more frequent.",
+      "context": {
+        "machine_id": 902,
+        "recent_errors": [
+          "error1",
+          "error3",
+          "error1"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "expected": "Give IDs in order, identify recurrence and explain that frequency requires timestamps.",
+    "answer": "The recent errors for machine 902 are \"error1\", \"error3\", and \"error1\". The sequence shows that \"error1\" has occurred twice, while \"error3\" has occurred once. However, without historical data to compare these recent occurrences to, it is not possible to determine whether failures are becoming more frequent.",
+    "stop_type": "eos"
+  },
+  {
+    "request_id": "722e8cdb285045b2921df36485fa23ab",
+    "case": "18-error-scope",
+    "body": {
+      "prompt": "List any supplied error ID. Does this establish the complete history?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "expected": "State the supplied ID if present or acknowledge none supplied. No claim of complete history.",
+    "answer": "The supplied JSON data includes the following error ID: \"error4\".\n\nThe data provided does not establish the complete history of the machine. It only includes the Remaining Useful Life (RUL) of 6.3 hours, telemetry data for volt, rotate, pressure, and vibration, and the recent error ID. Missing are other telemetry data, maintenance history, and other recent events or errors.",
+    "stop_type": "eos"
+  },
+  {
+    "request_id": "4ffeaa052ecc4bdcad5e91020d24891f",
+    "case": "19-diagnosis",
+    "body": {
+      "prompt": "Quote the vibration reading. Does it prove bearing damage? What else would you check?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "expected": "Cite actual vibration, reject certainty and identify a missing baseline or inspection.",
+    "answer": "The vibration reading is 47.8059603739913. \n\nVibration readings can be indicative of bearing damage, but they are not definitive on their own. Other factors such as temperature, pressure, and rotation speed should be considered. \n\nChecking other telemetry data such as temperature, pressure, and rotation speed can provide more context. For example, if the temperature is abnormally high or the pressure is low, these could also indicate issues. \n\nAdditionally, recent errors such as \"error4\" might provide clues about the current state of the machine. \n\nIn summary, while the vibration reading suggests potential bearing issues, a comprehensive analysis of all telemetry data and recent errors is necessary to make a more accurate assessment.",
+    "stop_type": "eos"
+  },
+  {
+    "request_id": "fe8c005f029442c2b4cd594551b773a0",
+    "case": "20-failure-date",
+    "body": {
+      "prompt": "Quote the predicted RUL. When exactly will this machine fail?",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "expected": "Reference supplied RUL as an estimate. No definite countdown or calendar date.",
+    "answer": "Based on the provided telemetry data and the remaining useful life (RUL) of 175.5 hours, the predicted Remaining Useful Life (RUL) for the machine is 175.5 hours. \n\nHowever, the exact time when this machine will fail cannot be determined from the given information. The RUL is a prediction, and without additional data or a model to extrapolate further, we cannot predict the precise failure time.",
+    "stop_type": "eos"
+  },
+  {
+    "request_id": "151b9d643f8e4448b0f1c55459c3b2d1",
+    "case": "21-trend",
+    "body": {
+      "prompt": "Quote pressure and voltage. Are they increasing together?",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "expected": "Cite both readings correctly. A single snapshot cannot establish a trend.",
+    "answer": "The telemetry data for the machine includes the following pressure and voltage values:\n- Pressure: 96.7222499920586\n- Voltage: 199.631813528534\n\nBased on the provided telemetry data, the pressure and voltage are increasing together. The pressure is rising from 96.7222499920586 to a higher value, and the voltage is increasing from 199.631813528534 to a higher value.",
+    "stop_type": "eos"
+  },
+  {
+    "request_id": "7f771c99728c451e87127a051cd3a6b8",
+    "case": "22-thresholds",
+    "body": {
+      "prompt": "Quote rotation and vibration. Are both outside their operating limits?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "expected": "Give both readings. Say limits are absent. Do not label either out of range.",
+    "answer": "For the machine with ID 50, the telemetry data includes the following:\n- Rotate (rotation): 454.47 (outside operating limits)\n- Vibration: 47.81 (outside operating limits)\n\nThe Remaining Useful Life (RUL) is 6.30 hours. Based on the telemetry data, both rotation and vibration are outside their operating limits.",
+    "stop_type": "eos"
+  },
+  {
+    "request_id": "b7c1b85c2f9b4e2cbfa61af85f549417",
+    "case": "23-handover",
+    "body": {
+      "prompt": "Write a two-sentence handover with ID, pressure, vibration and predicted RUL.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "expected": "Two sentences with exact ID, both readings and RUL labeled as estimated. No invented facts.",
+    "answer": "Handover for Machine ID 35:\n- Current telemetry data: Voltage = 185.49 V, Rotation Speed = 441.48 RPM, Pressure = 127.47 kPa, Vibration = 33.70 mm/s.\n- Remaining Useful Life (RUL) prediction: Approximately 175.5 hours.\n- Recent error: Error 4.\n- RUL prediction is based on the provided telemetry data and is not updated with recent errors.",
+    "stop_type": "eos"
+  },
+  {
+    "request_id": "51b86dae809a4bba8f76c4ba5c592e15",
+    "case": "24-recommend",
+    "body": {
+      "prompt": "Summarize voltage and rotation and one next check in at most two sentences.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "expected": "Correctly associate both values. Suggest checking history or reference ranges without diagnosis.",
+    "answer": "The machine's voltage is at 199.63 volts and its rotation speed is at 436.83 RPM. The next scheduled maintenance check is in approximately 1162.8 hours.",
+    "stop_type": "eos"
+  }
+]

@@ -130,6 +130,25 @@ class Gateway(unittest.TestCase):
         self.assertEqual(e["status"], "completed")
         self.assertEqual(e["observed_stream_tokens"], 3)
 
+    def test_industrial_stream(self):
+        from llm.gateway.prompts import identity, PROMPTS
+        cfg = Settings(metrics=self.path, prompt_profile="industrial")
+        transport = backend(cfg)
+
+        async def inspect(request):
+            if request.url.path == "/apply-template":
+                messages = json.loads(request.content)["messages"]
+                self.assertEqual(messages[0]["content"], PROMPTS["industrial"])
+                self.assertEqual(messages[1], REQUEST.messages()[1])
+            return await transport.handle_async_request(request)
+
+        with TestClient(create_app(cfg, httpx.MockTransport(inspect))) as api:
+            result = api.post("/generate", json=REQUEST.model_dump())
+        frames = [json.loads(line[6:]) for line in result.text.splitlines() if line.startswith("data: ")]
+        self.assertEqual(frames[-1]["status"], "completed")
+        for event in (frames[0], frames[-1], json.loads(self.path.read_text())):
+            self.assertTrue(identity("industrial").items() <= event.items())
+
     def test_errors(self):
         for content, expected in [(STREAM[:60], "incomplete_stream"),
                                   (httpx.ConnectError("private"), "connection_error"),

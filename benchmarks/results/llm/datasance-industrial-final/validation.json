@@ -1,0 +1,15 @@
+{
+  "attempts": 25,
+  "findings": [],
+  "failures": {},
+  "runtime_builds": [
+    "b11429-d81235049"
+  ],
+  "workload_sha256": "d716b2faadbc265bba26e33172ae85f3e61c827d78a55f7422131b80bf1e0f65",
+  "completed": 25,
+  "warmup_cached_tokens": 0,
+  "reused_requests": 24,
+  "zero_reuse_requests": 0,
+  "prompt_profile": "generic",
+  "system_prompt_sha256": "2ede4424b6d6eb5d3ddd60f9d868f3238b8a064b26f4ad6b2d84005f48155708"
+}

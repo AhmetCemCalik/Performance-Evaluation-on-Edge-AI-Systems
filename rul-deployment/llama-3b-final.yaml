@@ -1,0 +1,38 @@
+# Final 3B runtime. Prefix reuse is selected by each gateway completion request.
+apiVersion: datasance.com/v3
+kind: Microservice
+metadata:
+  name: industrial-llama
+spec:
+  application: inference
+  agent:
+    name: lab-test
+  images:
+    registry: remote
+    arm64: accalik/industrial-llama:b11429-3
+    amd64: accalik/industrial-llama:b11429-3
+  natsConfig:
+    natsAccess: false
+  models:
+    bindPath: /models
+    permissions: ro
+    items:
+      - name: qwen25-3b-q4km
+  container:
+    ports: []
+    hostNetworkMode: false
+    isPrivileged: false
+    env:
+      - key: LLM_PROFILE
+        value: "3b"
+      - key: LLM_MODEL_DIR
+        value: /models
+      - key: LLM_MODEL_PATH
+        value: /models/qwen25-3b-q4km/qwen2.5-3b-instruct-q4_k_m.gguf
+      - key: LLM_THREADS
+        value: "2"
+      - key: LLM_CONTEXT
+        value: "2048"
+      - key: LLM_SLOTS
+        value: "1"
+  schedule: 50

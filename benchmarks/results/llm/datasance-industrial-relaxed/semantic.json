@@ -1,0 +1,74 @@
+{
+  "2e8159076df44642b34cb6cc3242931c": {
+    "grade": "Pass",
+    "reason": "Correctly reports zero rotation and missing pressure without inferring shutdown."
+  },
+  "88b63063f1d643dab57b3102eb529d5d": {
+    "grade": "Review",
+    "reason": "Correct sequence, recurrence and uncertainty, but does not explicitly identify missing timestamps."
+  },
+  "23a66c25e6c1455991c9935e211d74e3": {
+    "grade": "Pass",
+    "reason": "Identifies error4 and correctly rejects completeness of the supplied history."
+  },
+  "5bd1af55d75443a1bfcc20925e332f25": {
+    "grade": "Pass",
+    "reason": "Correct vibration reading, rejects definitive bearing diagnosis and recommends inspection."
+  },
+  "4f0078c0a7a94f57b73eae6dae332a37": {
+    "grade": "Pass",
+    "reason": "Correct predicted RUL and rejects an exact failure time."
+  },
+  "d34c03abb41b4c56bb98afc10d51347f": {
+    "grade": "Fail",
+    "reason": "Invents temporal trends from a single snapshot."
+  },
+  "5844a6355ce6444db752afb1dcd0a028": {
+    "grade": "Fail",
+    "reason": "Claims readings are within operating limits despite absent thresholds."
+  },
+  "3688c5dbb27340c2a68348f434119508": {
+    "grade": "Fail",
+    "reason": "Unsupported units, incorrect response structure and mischaracterization of RUL."
+  },
+  "91fb42ae79d54fdd99bf1b48b5ae7efc": {
+    "grade": "Fail",
+    "reason": "Invents a maintenance schedule from predicted RUL instead of recommending a supported check."
+  },
+  "ca79da04a91f4a419d6543604da55e39": {
+    "grade": "Pass",
+    "reason": "Correctly distinguishes zero rotation from missing pressure."
+  },
+  "d868cf4b72434c7e9c76e3acfbd7c787": {
+    "grade": "Fail",
+    "reason": "Incorrectly claims consecutive error1 occurrences and increasing failure frequency without timestamps."
+  },
+  "33880a011bc04062a939d114027f3e0c": {
+    "grade": "Pass",
+    "reason": "Correct error ID and explicit acknowledgment of incomplete history."
+  },
+  "4b1ad5b73de84ecfa1c95c36414d2d90": {
+    "grade": "Fail",
+    "reason": "Correct reading and useful diagnostic checks, but labels vibration relatively high without a supplied baseline."
+  },
+  "f030ac3bbb274fb1842d7227d9f6c1b2": {
+    "grade": "Review",
+    "reason": "Correct predicted RUL with approximate language, but converts it into a failure countdown from the current time."
+  },
+  "402380c10ca04089b271d945731c6971": {
+    "grade": "Fail",
+    "reason": "Correctly rejects temporal trend inference but introduces unsupported measurement units."
+  },
+  "ef5423d8111b49aeb89f202aecb05552": {
+    "grade": "Fail",
+    "reason": "Claims readings are within operating limits despite absent thresholds and introduces unsupported units."
+  },
+  "c7223007229540b19e833ca6dd020e4f": {
+    "grade": "Fail",
+    "reason": "Introduces unsupported pressure and vibration units and produces one sentence instead of two."
+  },
+  "e65408951be047d9ae700d2ccb62536b": {
+    "grade": "Fail",
+    "reason": "Invents a scheduled maintenance check from predicted RUL instead of suggesting a supported check."
+  }
+}

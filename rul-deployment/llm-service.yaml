@@ -1,0 +1,13 @@
+apiVersion: datasance.com/v3
+kind: Service
+metadata:
+  name: industrial-llm-service
+  tags:
+    - industrial-llm
+spec:
+  type: microservice
+  resource: 80036e31-c700-4b26-bcb3-ff46f1c1274f
+  targetPort: 18080
+  defaultBridge: default-router
+  k8sType: ClusterIP
+  servicePort: 18080

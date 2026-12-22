@@ -1,0 +1,9 @@
+Block,Models,Threads,Steady requests,Valid windows,Samples,Active CPU (%) by model,OOM,Kills
+Pilots,0.5B / 3B,1,10,2,398,99.9 / 100.0,0,0
+Gateway,0.5B / 3B,1,40,2,1403,100.1 / 100.0,0,0
+Dashboard,0.5B / 3B,1,40,2,1562,100.0 / 100.0,0,0
+Input length,0.5B / 3B,1,30,2,2212,100.0 / 100.0,0,0
+Output length,0.5B / 3B,1,20,2,1039,100.1 / 100.0,0,0
+Original,0.5B / 3B,1,48,2,1749,100.1 / 100.0,0,0
+Relaxed,3B / 7B,2,48,2,2384,200.0 / 199.5,0,0
+Industrial,3B / 7B,2,48,2,6442,199.9 / 199.5,0,0

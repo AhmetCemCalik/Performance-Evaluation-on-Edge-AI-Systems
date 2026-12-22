@@ -21,13 +21,21 @@ done
     echo "Invalid size, slot count, threads or port. Use a multiple of 256 tokens per slot." >&2
     exit 1
 }
-[ -s "$model" ] || { echo "Missing GGUF at $model" >&2; exit 1; }
-if command -v sha256sum >/dev/null; then
-    actual=$(sha256sum "$model")
-else
-    actual=$(shasum -a 256 "$model")
+verify() {
+    [ -s "$1" ] || { echo "Missing GGUF at $1" >&2; exit 1; }
+    if command -v sha256sum >/dev/null; then
+        actual=$(sha256sum "$1")
+    else
+        actual=$(shasum -a 256 "$1")
+    fi
+    [ "${actual%% *}" = "$2" ] || { echo "GGUF SHA-256 mismatch: $1" >&2; exit 1; }
+}
+verify "$model" "$sha"
+if [ -n "$second" ]; then
+    # llama.cpp discovers the adjacent shard from the canonical first filename.
+    [ "${model##*/}" = "$filename" ] || { echo "Expected $filename" >&2; exit 1; }
+    verify "$(dirname "$model")/$second" "$second_digest"
 fi
-[ "${actual%% *}" = "$sha" ] || { echo "GGUF SHA-256 mismatch" >&2; exit 1; }
 env -i PATH="$PATH" HOME="${HOME:-/tmp}" "$server" --version 2>&1 |
     grep -Eq 'd81235049|build 11429([^0-9]|$)|version: 11429([^0-9]|$)' || {
     echo "Expected llama.cpp b11429" >&2; exit 1;

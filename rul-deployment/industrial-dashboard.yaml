@@ -1,0 +1,30 @@
+apiVersion: datasance.com/v3
+kind: Microservice
+metadata:
+  name: industrial-dashboard
+spec:
+  application: inference
+  agent:
+    name: edge-4
+  images:
+    registry: 1
+    amd64: docker.io/accalik/industrial-dashboard:1.1.0
+  natsConfig:
+    natsAccess: true
+  container:
+    env:
+      - key: GROUP_ID
+        value: "3"
+      - key: LLM_GATEWAY_URL
+        value: "http://172.18.0.1:10029"
+      - key: LLM_API_KEY
+        valueFromSecret: rul-dashboard-llm/api-key
+    ports:
+      - internal: 8080
+        external: 8085
+        protocol: tcp
+  serviceAccount:
+    roleRef:
+      kind: Role
+      name: inference-user
+  schedule: 50

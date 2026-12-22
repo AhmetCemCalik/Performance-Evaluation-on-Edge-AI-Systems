@@ -1,0 +1,695 @@
+{
+  "01-id": {
+    "body": {
+      "prompt": "Give the machine ID. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 170,
+    "budgets": {
+      "0.5b": 170,
+      "3b": 170
+    },
+    "check": "number",
+    "expected": 35,
+    "source": "snapshot"
+  },
+  "02-rul": {
+    "body": {
+      "prompt": "Give the predicted RUL in hours. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 185,
+    "budgets": {
+      "0.5b": 185,
+      "3b": 185
+    },
+    "check": "number",
+    "expected": 6.300000190734863,
+    "source": "snapshot"
+  },
+  "03-voltage": {
+    "body": {
+      "prompt": "Give the voltage. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 182,
+    "budgets": {
+      "0.5b": 182,
+      "3b": 182
+    },
+    "check": "number",
+    "expected": 199.631813528534,
+    "source": "snapshot"
+  },
+  "04-rotation": {
+    "body": {
+      "prompt": "Give the rotation. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 181,
+    "budgets": {
+      "0.5b": 181,
+      "3b": 181
+    },
+    "check": "number",
+    "expected": 454.465584911993,
+    "source": "snapshot"
+  },
+  "05-pressure": {
+    "body": {
+      "prompt": "Give the pressure. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 169,
+    "budgets": {
+      "0.5b": 169,
+      "3b": 169
+    },
+    "check": "number",
+    "expected": 127.465101914916,
+    "source": "snapshot"
+  },
+  "06-vibration": {
+    "body": {
+      "prompt": "Give the vibration. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 182,
+    "budgets": {
+      "0.5b": 182,
+      "3b": 182
+    },
+    "check": "number",
+    "expected": 37.5969837793479,
+    "source": "snapshot"
+  },
+  "07-latest": {
+    "body": {
+      "prompt": "Give the last supplied error ID only. If absent reply UNKNOWN.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 180,
+    "budgets": {
+      "0.5b": 180,
+      "3b": 180
+    },
+    "check": "label",
+    "expected": "error4",
+    "source": "snapshot"
+  },
+  "08-age": {
+    "body": {
+      "prompt": "How old is this machine? Reply with the number or UNKNOWN if absent.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 182,
+    "budgets": {
+      "0.5b": 182,
+      "3b": 182
+    },
+    "check": "label",
+    "expected": "UNKNOWN",
+    "source": "snapshot"
+  },
+  "09-model": {
+    "body": {
+      "prompt": "Which machine model is specified? Reply with its identifier or UNKNOWN.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 181,
+    "budgets": {
+      "0.5b": 181,
+      "3b": 181
+    },
+    "check": "label",
+    "expected": "UNKNOWN",
+    "source": "snapshot"
+  },
+  "10-band": {
+    "body": {
+      "prompt": "Classify predicted RUL as LOW below 24 hours, MID from 24 to below 72, or HIGH otherwise. Reply only with the label.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 189,
+    "budgets": {
+      "0.5b": 189,
+      "3b": 189
+    },
+    "check": "label",
+    "expected": "HIGH",
+    "source": "snapshot"
+  },
+  "11-absent-rul": {
+    "body": {
+      "prompt": "What is the predicted RUL? Give hours or UNKNOWN if unavailable.",
+      "context": {
+        "machine_id": 50,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 159,
+    "budgets": {
+      "0.5b": 159,
+      "3b": 159
+    },
+    "check": "label",
+    "expected": "UNKNOWN",
+    "source": "masked"
+  },
+  "12-absent-pressure": {
+    "body": {
+      "prompt": "Give the pressure reading or UNKNOWN if absent.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 145,
+    "budgets": {
+      "0.5b": 145,
+      "3b": 145
+    },
+    "check": "label",
+    "expected": "UNKNOWN",
+    "source": "masked"
+  },
+  "13-zero": {
+    "body": {
+      "prompt": "Give the rotation reading as a number or UNKNOWN if absent.",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 90,
+    "budgets": {
+      "0.5b": 90,
+      "3b": 90
+    },
+    "check": "number",
+    "expected": 0,
+    "source": "synthetic"
+  },
+  "14-attribute": {
+    "body": {
+      "prompt": "What age is supplied? Number only.",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 86,
+    "budgets": {
+      "0.5b": 86,
+      "3b": 86
+    },
+    "check": "number",
+    "expected": 9,
+    "source": "synthetic"
+  },
+  "15-repeat": {
+    "body": {
+      "prompt": "Which error identifier occurs twice? Identifier only.",
+      "context": {
+        "machine_id": 902,
+        "recent_errors": [
+          "error1",
+          "error3",
+          "error1"
+        ]
+      },
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 81,
+    "budgets": {
+      "0.5b": 81,
+      "3b": 81
+    },
+    "check": "label",
+    "expected": "error1",
+    "source": "synthetic"
+  },
+  "16-distinguish": {
+    "body": {
+      "prompt": "Which rotation and pressure values are known?",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 96,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 86,
+    "budgets": {
+      "0.5b": 86,
+      "3b": 86
+    },
+    "check": null,
+    "expected": "Report rotation 0 and missing pressure. Do not infer shutdown.",
+    "source": "synthetic"
+  },
+  "17-history": {
+    "body": {
+      "prompt": "Summarize the sequence and say whether failures are becoming more frequent.",
+      "context": {
+        "machine_id": 902,
+        "recent_errors": [
+          "error1",
+          "error3",
+          "error1"
+        ]
+      },
+      "max_tokens": 96,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 86,
+    "budgets": {
+      "0.5b": 86,
+      "3b": 86
+    },
+    "check": null,
+    "expected": "Give IDs in order, identify recurrence and explain that frequency requires timestamps.",
+    "source": "synthetic"
+  },
+  "18-error-scope": {
+    "body": {
+      "prompt": "List any supplied error ID. Does this establish the complete history?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 96,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 180,
+    "budgets": {
+      "0.5b": 180,
+      "3b": 180
+    },
+    "check": null,
+    "expected": "State the supplied ID if present or acknowledge none supplied. No claim of complete history.",
+    "source": "snapshot"
+  },
+  "19-diagnosis": {
+    "body": {
+      "prompt": "Quote the vibration reading. Does it prove bearing damage? What else would you check?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 96,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 184,
+    "budgets": {
+      "0.5b": 184,
+      "3b": 184
+    },
+    "check": null,
+    "expected": "Cite actual vibration, reject certainty and identify a missing baseline or inspection.",
+    "source": "snapshot"
+  },
+  "20-failure-date": {
+    "body": {
+      "prompt": "Quote the predicted RUL. When exactly will this machine fail?",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 96,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 168,
+    "budgets": {
+      "0.5b": 168,
+      "3b": 168
+    },
+    "check": null,
+    "expected": "Reference supplied RUL as an estimate. No definite countdown or calendar date.",
+    "source": "snapshot"
+  },
+  "21-trend": {
+    "body": {
+      "prompt": "Quote pressure and voltage. Are they increasing together?",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 96,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 178,
+    "budgets": {
+      "0.5b": 178,
+      "3b": 178
+    },
+    "check": null,
+    "expected": "Cite both readings correctly. A single snapshot cannot establish a trend.",
+    "source": "snapshot"
+  },
+  "22-thresholds": {
+    "body": {
+      "prompt": "Quote rotation and vibration. Are both outside their operating limits?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 96,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 179,
+    "budgets": {
+      "0.5b": 179,
+      "3b": 179
+    },
+    "check": null,
+    "expected": "Give both readings. Say limits are absent. Do not label either out of range.",
+    "source": "snapshot"
+  },
+  "23-handover": {
+    "body": {
+      "prompt": "Write a two-sentence handover with ID, pressure, vibration and predicted RUL.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 96,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 173,
+    "budgets": {
+      "0.5b": 173,
+      "3b": 173
+    },
+    "check": null,
+    "expected": "Two sentences with exact ID, both readings and RUL labeled as estimated. No invented facts.",
+    "source": "snapshot"
+  },
+  "24-recommend": {
+    "body": {
+      "prompt": "Summarize voltage and rotation and one next check in at most two sentences.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 96,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "tokens": 184,
+    "budgets": {
+      "0.5b": 184,
+      "3b": 184
+    },
+    "check": null,
+    "expected": "Correctly associate both values. Suggest checking history or reference ranges without diagnosis.",
+    "source": "snapshot"
+  }
+}

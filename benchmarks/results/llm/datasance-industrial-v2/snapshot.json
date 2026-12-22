@@ -1,0 +1,1614 @@
+{
+  "group_id": 3,
+  "machine_count": 100,
+  "machines": {
+    "1": {
+      "machineID": 1,
+      "telemetry": {
+        "volt": 173.969883601754,
+        "rotate": 341.450563884156,
+        "pressure": 118.338496385226,
+        "vibration": 34.5631085159423
+      },
+      "rul_hours": 68.35000610351562,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-19 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "2": {
+      "machineID": 2,
+      "telemetry": {
+        "volt": 149.19725877058,
+        "rotate": 399.980893054173,
+        "pressure": 100.064641904407,
+        "vibration": 40.3960526266176
+      },
+      "rul_hours": 232.90000915527344,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-17 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "3": {
+      "machineID": 3,
+      "telemetry": {
+        "volt": 167.373979476301,
+        "rotate": 379.680751689751,
+        "pressure": 94.8956967837148,
+        "vibration": 40.3672433255813
+      },
+      "rul_hours": 192.40000915527344,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-26 19:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "4": {
+      "machineID": 4,
+      "telemetry": {
+        "volt": 166.458021682494,
+        "rotate": 514.221366835999,
+        "pressure": 102.977599152721,
+        "vibration": 44.7614283160418
+      },
+      "rul_hours": 146.70001220703125,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-06 14:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "5": {
+      "machineID": 5,
+      "telemetry": {
+        "volt": 175.755648381318,
+        "rotate": 456.235455344574,
+        "pressure": 112.199545704976,
+        "vibration": 43.2684265740615
+      },
+      "rul_hours": 254.70001220703125,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-08 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "6": {
+      "machineID": 6,
+      "telemetry": {
+        "volt": 165.329236597923,
+        "rotate": 478.424211697502,
+        "pressure": 100.016397031484,
+        "vibration": 49.753888369325
+      },
+      "rul_hours": 107.30000305175781,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-25 16:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "7": {
+      "machineID": 7,
+      "telemetry": {
+        "volt": 184.105586611826,
+        "rotate": 492.692629373337,
+        "pressure": 99.3177206409405,
+        "vibration": 49.0721031259979
+      },
+      "rul_hours": 255.99998474121094,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-23 09:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "8": {
+      "machineID": 8,
+      "telemetry": {
+        "volt": 179.06166210279,
+        "rotate": 460.448677837719,
+        "pressure": 86.1784564168372,
+        "vibration": 39.0529800907017
+      },
+      "rul_hours": 78.1500015258789,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-20 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "9": {
+      "machineID": 9,
+      "telemetry": {
+        "volt": 188.277821303394,
+        "rotate": 391.651112089267,
+        "pressure": 91.6202844733179,
+        "vibration": 36.123949979456
+      },
+      "rul_hours": 35.349998474121094,
+      "last_error": {
+        "errorID": "error5",
+        "datetime": "2015-04-10 12:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "10": {
+      "machineID": 10,
+      "telemetry": {
+        "volt": 177.563523650661,
+        "rotate": 583.962101914247,
+        "pressure": 91.8372230450323,
+        "vibration": 36.6645228067498
+      },
+      "rul_hours": 393.5499572753906,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-14 09:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "11": {
+      "machineID": 11,
+      "telemetry": {
+        "volt": 168.139236441389,
+        "rotate": 520.031058274986,
+        "pressure": 107.505439844973,
+        "vibration": 47.0161639644026
+      },
+      "rul_hours": 320.6000061035156,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-19 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "12": {
+      "machineID": 12,
+      "telemetry": {
+        "volt": 155.195042406594,
+        "rotate": 552.437440063508,
+        "pressure": 89.5296575295408,
+        "vibration": 40.6177311742201
+      },
+      "rul_hours": 155.90003967285156,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-26 05:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "13": {
+      "machineID": 13,
+      "telemetry": {
+        "volt": 145.154152423453,
+        "rotate": 511.435939805413,
+        "pressure": 91.8480952421638,
+        "vibration": 33.4806335989372
+      },
+      "rul_hours": 216.4500274658203,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-13 18:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "14": {
+      "machineID": 14,
+      "telemetry": {
+        "volt": 157.001775401022,
+        "rotate": 500.096036590465,
+        "pressure": 91.7329343955107,
+        "vibration": 40.713248702872
+      },
+      "rul_hours": 324.29998779296875,
+      "last_error": {
+        "errorID": "error5",
+        "datetime": "2015-04-20 01:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "15": {
+      "machineID": 15,
+      "telemetry": {
+        "volt": 175.145683646537,
+        "rotate": 433.472267947866,
+        "pressure": 117.17000732658,
+        "vibration": 42.4969855377331
+      },
+      "rul_hours": 267.0500183105469,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-23 02:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "16": {
+      "machineID": 16,
+      "telemetry": {
+        "volt": 180.195054829899,
+        "rotate": 429.669058487831,
+        "pressure": 107.294530216195,
+        "vibration": 49.3742277376864
+      },
+      "rul_hours": 18.450002670288086,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-22 10:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "17": {
+      "machineID": 17,
+      "telemetry": {
+        "volt": 152.256467555926,
+        "rotate": 519.313248207455,
+        "pressure": 87.1217830263951,
+        "vibration": 45.3144080163097
+      },
+      "rul_hours": 38.44999694824219,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-16 12:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "18": {
+      "machineID": 18,
+      "telemetry": {
+        "volt": 199.701972999808,
+        "rotate": 466.752012972328,
+        "pressure": 98.531012767446,
+        "vibration": 39.7725178736639
+      },
+      "rul_hours": 367.699951171875,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-12 16:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "19": {
+      "machineID": 19,
+      "telemetry": {
+        "volt": 159.997449461043,
+        "rotate": 525.747132096864,
+        "pressure": 94.5793318231772,
+        "vibration": 40.4886847991114
+      },
+      "rul_hours": 347.79998779296875,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-18 04:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "20": {
+      "machineID": 20,
+      "telemetry": {
+        "volt": 157.979489761968,
+        "rotate": 497.693062403727,
+        "pressure": 94.6241810701834,
+        "vibration": 39.6058156978081
+      },
+      "rul_hours": 29.450000762939453,
+      "last_error": {
+        "errorID": "error5",
+        "datetime": "2015-04-18 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 15:00:00"
+    },
+    "21": {
+      "machineID": 21,
+      "telemetry": {
+        "volt": 169.324578393907,
+        "rotate": 459.300952777794,
+        "pressure": 106.172064725424,
+        "vibration": 45.5453655503628
+      },
+      "rul_hours": 218.15000915527344,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-26 18:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "22": {
+      "machineID": 22,
+      "telemetry": {
+        "volt": 174.153283298271,
+        "rotate": 377.653771794398,
+        "pressure": 101.358402241432,
+        "vibration": 36.1180616005056
+      },
+      "rul_hours": 49.900001525878906,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-22 22:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "23": {
+      "machineID": 23,
+      "telemetry": {
+        "volt": 218.1829846892,
+        "rotate": 387.238962226524,
+        "pressure": 105.699722278002,
+        "vibration": 35.3903013198772
+      },
+      "rul_hours": 96.09998321533203,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-09 20:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "24": {
+      "machineID": 24,
+      "telemetry": {
+        "volt": 144.19177943646,
+        "rotate": 384.857104470231,
+        "pressure": 110.548129643421,
+        "vibration": 43.2441985780016
+      },
+      "rul_hours": 250.70004272460938,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-22 15:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "25": {
+      "machineID": 25,
+      "telemetry": {
+        "volt": 180.139512268538,
+        "rotate": 384.662555929689,
+        "pressure": 96.5299150654048,
+        "vibration": 46.1835521380737
+      },
+      "rul_hours": 30.750001907348633,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-16 13:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "26": {
+      "machineID": 26,
+      "telemetry": {
+        "volt": 161.369810139649,
+        "rotate": 394.314397906223,
+        "pressure": 84.4742154351376,
+        "vibration": 42.8107119876821
+      },
+      "rul_hours": 78.79999542236328,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-25 16:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "27": {
+      "machineID": 27,
+      "telemetry": {
+        "volt": 169.80994900666,
+        "rotate": 522.511830606668,
+        "pressure": 70.8910361727279,
+        "vibration": 34.9934651173266
+      },
+      "rul_hours": 76.64999389648438,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-23 10:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "28": {
+      "machineID": 28,
+      "telemetry": {
+        "volt": 158.292689479632,
+        "rotate": 403.714794503316,
+        "pressure": 101.644323284097,
+        "vibration": 32.9710223381001
+      },
+      "rul_hours": 63.64999771118164,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-14 02:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "29": {
+      "machineID": 29,
+      "telemetry": {
+        "volt": 196.247631838797,
+        "rotate": 495.462061405839,
+        "pressure": 91.5486251874995,
+        "vibration": 39.5553059464442
+      },
+      "rul_hours": 153.04998779296875,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-25 22:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "30": {
+      "machineID": 30,
+      "telemetry": {
+        "volt": 149.177845504677,
+        "rotate": 418.862014041986,
+        "pressure": 104.445543457441,
+        "vibration": 34.598701353992
+      },
+      "rul_hours": 776.14990234375,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-26 00:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "31": {
+      "machineID": 31,
+      "telemetry": {
+        "volt": 181.770136678106,
+        "rotate": 344.439141287318,
+        "pressure": 107.203332427034,
+        "vibration": 45.6518312001001
+      },
+      "rul_hours": 613.2500610351562,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-05 07:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "32": {
+      "machineID": 32,
+      "telemetry": {
+        "volt": 176.946767608935,
+        "rotate": 428.424095794029,
+        "pressure": 101.320976934462,
+        "vibration": 38.0703742846062
+      },
+      "rul_hours": 83.25,
+      "last_error": {
+        "errorID": "error5",
+        "datetime": "2015-04-09 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "33": {
+      "machineID": 33,
+      "telemetry": {
+        "volt": 202.975711639587,
+        "rotate": 456.225464442503,
+        "pressure": 95.6562268202355,
+        "vibration": 44.3729321252458
+      },
+      "rul_hours": 59.35000228881836,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-15 19:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "34": {
+      "machineID": 34,
+      "telemetry": {
+        "volt": 168.670035695458,
+        "rotate": 412.819827931637,
+        "pressure": 95.2901372102605,
+        "vibration": 43.9874306634251
+      },
+      "rul_hours": 274.1499938964844,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-27 05:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "35": {
+      "machineID": 35,
+      "telemetry": {
+        "volt": 185.487222368693,
+        "rotate": 441.476919155264,
+        "pressure": 127.465101914916,
+        "vibration": 33.6962895686718
+      },
+      "rul_hours": 175.5,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-14 12:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "36": {
+      "machineID": 36,
+      "telemetry": {
+        "volt": 168.085288123181,
+        "rotate": 474.750007460065,
+        "pressure": 102.806244057803,
+        "vibration": 43.562972367688
+      },
+      "rul_hours": 908.0501098632812,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-26 19:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "37": {
+      "machineID": 37,
+      "telemetry": {
+        "volt": 193.659321206991,
+        "rotate": 462.004166935053,
+        "pressure": 84.6862737022234,
+        "vibration": 47.2044962202316
+      },
+      "rul_hours": 29.099998474121094,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-21 08:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "38": {
+      "machineID": 38,
+      "telemetry": {
+        "volt": 159.436926477529,
+        "rotate": 528.269999187798,
+        "pressure": 106.235768830341,
+        "vibration": 43.5422981306414
+      },
+      "rul_hours": 93.89998626708984,
+      "last_error": {
+        "errorID": "error5",
+        "datetime": "2015-04-16 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "39": {
+      "machineID": 39,
+      "telemetry": {
+        "volt": 177.866748674102,
+        "rotate": 502.013271097813,
+        "pressure": 105.978203726361,
+        "vibration": 36.0689750312276
+      },
+      "rul_hours": 408.95001220703125,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-18 12:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "40": {
+      "machineID": 40,
+      "telemetry": {
+        "volt": 183.28980029606,
+        "rotate": 433.405939499928,
+        "pressure": 87.5737167889947,
+        "vibration": 34.7194714932555
+      },
+      "rul_hours": 367.75,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-21 03:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "41": {
+      "machineID": 41,
+      "telemetry": {
+        "volt": 175.891479982515,
+        "rotate": 476.772834982596,
+        "pressure": 92.7608355244566,
+        "vibration": 36.6049095694245
+      },
+      "rul_hours": 88.10001373291016,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-16 17:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "42": {
+      "machineID": 42,
+      "telemetry": {
+        "volt": 130.70317693894,
+        "rotate": 510.446989654858,
+        "pressure": 115.26831962387,
+        "vibration": 47.5284392714033
+      },
+      "rul_hours": 184.74996948242188,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-20 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "43": {
+      "machineID": 43,
+      "telemetry": {
+        "volt": 189.534189204234,
+        "rotate": 380.244750121117,
+        "pressure": 103.850200432415,
+        "vibration": 36.791309885866
+      },
+      "rul_hours": 312.6500244140625,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-18 07:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "44": {
+      "machineID": 44,
+      "telemetry": {
+        "volt": 172.884625798339,
+        "rotate": 438.695157963329,
+        "pressure": 92.9872512712512,
+        "vibration": 42.5297689368857
+      },
+      "rul_hours": 1118.949951171875,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-18 07:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "45": {
+      "machineID": 45,
+      "telemetry": {
+        "volt": 165.255582807148,
+        "rotate": 533.06183907952,
+        "pressure": 98.0715580217345,
+        "vibration": 45.0513314606184
+      },
+      "rul_hours": 337.3500061035156,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-26 01:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "46": {
+      "machineID": 46,
+      "telemetry": {
+        "volt": 188.069632001629,
+        "rotate": 434.187486708018,
+        "pressure": 101.394726402984,
+        "vibration": 43.5300172483395
+      },
+      "rul_hours": 263.9499816894531,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-03-17 10:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "47": {
+      "machineID": 47,
+      "telemetry": {
+        "volt": 200.685980800614,
+        "rotate": 352.474917635139,
+        "pressure": 106.738060484228,
+        "vibration": 35.5112588955316
+      },
+      "rul_hours": 584.1499633789062,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-25 18:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "48": {
+      "machineID": 48,
+      "telemetry": {
+        "volt": 169.679284721608,
+        "rotate": 332.48206817695,
+        "pressure": 107.021165763568,
+        "vibration": 41.9693933494795
+      },
+      "rul_hours": 251.85003662109375,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-03-26 20:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "49": {
+      "machineID": 49,
+      "telemetry": {
+        "volt": 174.355134591837,
+        "rotate": 511.660207661488,
+        "pressure": 80.1871359745696,
+        "vibration": 41.6336289350108
+      },
+      "rul_hours": 401.1000061035156,
+      "last_error": {
+        "errorID": "error5",
+        "datetime": "2015-04-14 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "50": {
+      "machineID": 50,
+      "telemetry": {
+        "volt": 163.372674290799,
+        "rotate": 454.465584911993,
+        "pressure": 89.9123418953541,
+        "vibration": 47.8059603739913
+      },
+      "rul_hours": 6.300000190734863,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-24 02:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "51": {
+      "machineID": 51,
+      "telemetry": {
+        "volt": 190.566973554043,
+        "rotate": 430.911690978151,
+        "pressure": 70.3710978105376,
+        "vibration": 47.3801588284882
+      },
+      "rul_hours": 412.00006103515625,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-18 08:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "52": {
+      "machineID": 52,
+      "telemetry": {
+        "volt": 199.631813528534,
+        "rotate": 436.833768596163,
+        "pressure": 96.7222499920586,
+        "vibration": 37.5969837793479
+      },
+      "rul_hours": 1162.7999267578125,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-19 20:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "53": {
+      "machineID": 53,
+      "telemetry": {
+        "volt": 172.424551550307,
+        "rotate": 508.425820920023,
+        "pressure": 96.0825124201977,
+        "vibration": 40.4014606754563
+      },
+      "rul_hours": 192.30003356933594,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-25 10:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "54": {
+      "machineID": 54,
+      "telemetry": {
+        "volt": 175.99757807203,
+        "rotate": 490.653880563532,
+        "pressure": 100.491228375023,
+        "vibration": 44.9216649868999
+      },
+      "rul_hours": 38.95000076293945,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-20 17:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "55": {
+      "machineID": 55,
+      "telemetry": {
+        "volt": 167.188845809231,
+        "rotate": 473.470206212333,
+        "pressure": 121.604264298096,
+        "vibration": 39.1423062513656
+      },
+      "rul_hours": 128.75001525878906,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-20 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "56": {
+      "machineID": 56,
+      "telemetry": {
+        "volt": 173.655300078606,
+        "rotate": 296.540260995802,
+        "pressure": 89.9854605443294,
+        "vibration": 45.2551331086145
+      },
+      "rul_hours": 16.35000228881836,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-15 13:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "57": {
+      "machineID": 57,
+      "telemetry": {
+        "volt": 166.81281210153,
+        "rotate": 482.9892813067,
+        "pressure": 87.0018796706364,
+        "vibration": 34.541836952647
+      },
+      "rul_hours": 27.499996185302734,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-23 10:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "58": {
+      "machineID": 58,
+      "telemetry": {
+        "volt": 176.534226127608,
+        "rotate": 479.481712548395,
+        "pressure": 97.7976573403235,
+        "vibration": 37.1849214025444
+      },
+      "rul_hours": 64.19999694824219,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-03-20 01:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "59": {
+      "machineID": 59,
+      "telemetry": {
+        "volt": 173.88764312233,
+        "rotate": 481.766972301116,
+        "pressure": 102.645094777574,
+        "vibration": 32.2428283604009
+      },
+      "rul_hours": 127.45001983642578,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-21 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "60": {
+      "machineID": 60,
+      "telemetry": {
+        "volt": 174.191608815364,
+        "rotate": 395.232241903855,
+        "pressure": 136.979004974356,
+        "vibration": 33.6391884835051
+      },
+      "rul_hours": 191.05001831054688,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-14 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "61": {
+      "machineID": 61,
+      "telemetry": {
+        "volt": 164.898515738408,
+        "rotate": 377.331348118372,
+        "pressure": 106.873832812257,
+        "vibration": 35.6799785566558
+      },
+      "rul_hours": 64.85000610351562,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-26 01:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "62": {
+      "machineID": 62,
+      "telemetry": {
+        "volt": 151.156338055178,
+        "rotate": 479.757403150587,
+        "pressure": 104.894226875747,
+        "vibration": 40.3591620271952
+      },
+      "rul_hours": 296.7499694824219,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-03-28 19:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "63": {
+      "machineID": 63,
+      "telemetry": {
+        "volt": 148.381926566889,
+        "rotate": 519.892860679043,
+        "pressure": 89.1825361345688,
+        "vibration": 39.1517841431993
+      },
+      "rul_hours": 295.29998779296875,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-16 10:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "64": {
+      "machineID": 64,
+      "telemetry": {
+        "volt": 180.052809788404,
+        "rotate": 352.83048016064,
+        "pressure": 88.4989329285401,
+        "vibration": 34.5604007823604
+      },
+      "rul_hours": 26.100000381469727,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-04 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "65": {
+      "machineID": 65,
+      "telemetry": {
+        "volt": 167.191035398176,
+        "rotate": 426.18001813573,
+        "pressure": 107.075556324062,
+        "vibration": 46.1088959991343
+      },
+      "rul_hours": 426.7000427246094,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-24 00:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "66": {
+      "machineID": 66,
+      "telemetry": {
+        "volt": 166.616533862933,
+        "rotate": 408.947791064787,
+        "pressure": 110.474388580609,
+        "vibration": 42.8016408190872
+      },
+      "rul_hours": 90.70000457763672,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-19 16:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "67": {
+      "machineID": 67,
+      "telemetry": {
+        "volt": 179.359217453854,
+        "rotate": 419.999046143584,
+        "pressure": 82.8842930940296,
+        "vibration": 46.3697448323678
+      },
+      "rul_hours": 329.2499694824219,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-08 23:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "68": {
+      "machineID": 68,
+      "telemetry": {
+        "volt": 208.699349371389,
+        "rotate": 396.953936733706,
+        "pressure": 96.4843659113634,
+        "vibration": 36.0287257185782
+      },
+      "rul_hours": 62.44999694824219,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-26 04:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "69": {
+      "machineID": 69,
+      "telemetry": {
+        "volt": 168.667866442845,
+        "rotate": 497.208191825819,
+        "pressure": 97.580199271678,
+        "vibration": 46.4657284235063
+      },
+      "rul_hours": 92.70000457763672,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-27 15:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "70": {
+      "machineID": 70,
+      "telemetry": {
+        "volt": 186.452898421118,
+        "rotate": 426.102634151197,
+        "pressure": 100.320174883902,
+        "vibration": 41.4891622410848
+      },
+      "rul_hours": 198.0999755859375,
+      "last_error": {
+        "errorID": "error5",
+        "datetime": "2015-04-24 16:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "71": {
+      "machineID": 71,
+      "telemetry": {
+        "volt": 161.038414491979,
+        "rotate": 483.084723176004,
+        "pressure": 96.000648574595,
+        "vibration": 44.9210037266085
+      },
+      "rul_hours": 202.05003356933594,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-25 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "72": {
+      "machineID": 72,
+      "telemetry": {
+        "volt": 147.001555660279,
+        "rotate": 459.547257040565,
+        "pressure": 111.583742431849,
+        "vibration": 36.5952216270938
+      },
+      "rul_hours": 42.649993896484375,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-26 02:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "73": {
+      "machineID": 73,
+      "telemetry": {
+        "volt": 176.875659425837,
+        "rotate": 423.313941451261,
+        "pressure": 93.1630358303929,
+        "vibration": 39.7452122772724
+      },
+      "rul_hours": 88.30001831054688,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-22 12:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "74": {
+      "machineID": 74,
+      "telemetry": {
+        "volt": 178.941728009514,
+        "rotate": 415.24711074653,
+        "pressure": 86.169027038594,
+        "vibration": 38.9910363607944
+      },
+      "rul_hours": 81.4000015258789,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-03-31 04:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "75": {
+      "machineID": 75,
+      "telemetry": {
+        "volt": 149.92620331981,
+        "rotate": 568.103796363132,
+        "pressure": 104.843238961063,
+        "vibration": 39.8906278983005
+      },
+      "rul_hours": 188.40000915527344,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-06 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "76": {
+      "machineID": 76,
+      "telemetry": {
+        "volt": 172.23928550413,
+        "rotate": 443.077707522854,
+        "pressure": 113.619239460398,
+        "vibration": 50.7285870488861
+      },
+      "rul_hours": 112.29998779296875,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-15 02:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "77": {
+      "machineID": 77,
+      "telemetry": {
+        "volt": 197.835689608244,
+        "rotate": 486.720594514171,
+        "pressure": 102.419501882028,
+        "vibration": 45.6890565974701
+      },
+      "rul_hours": 412.49993896484375,
+      "last_error": {
+        "errorID": "error5",
+        "datetime": "2015-04-23 07:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "78": {
+      "machineID": 78,
+      "telemetry": {
+        "volt": 164.262026504484,
+        "rotate": 412.36760645888,
+        "pressure": 118.991894278265,
+        "vibration": 39.4370389023876
+      },
+      "rul_hours": 51.94999694824219,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-26 16:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "79": {
+      "machineID": 79,
+      "telemetry": {
+        "volt": 170.109572266792,
+        "rotate": 413.820145597879,
+        "pressure": 93.6106170682746,
+        "vibration": 43.2620594841977
+      },
+      "rul_hours": 103.99999237060547,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-27 09:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "80": {
+      "machineID": 80,
+      "telemetry": {
+        "volt": 167.578139653963,
+        "rotate": 422.223045825418,
+        "pressure": 101.075958240828,
+        "vibration": 32.9400298773229
+      },
+      "rul_hours": 119.69999694824219,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-23 04:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "81": {
+      "machineID": 81,
+      "telemetry": {
+        "volt": 177.672152606832,
+        "rotate": 564.11074995288,
+        "pressure": 86.8152378669576,
+        "vibration": 39.9826978215241
+      },
+      "rul_hours": 189.54998779296875,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-24 21:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "82": {
+      "machineID": 82,
+      "telemetry": {
+        "volt": 177.312497003672,
+        "rotate": 418.013494902178,
+        "pressure": 113.78572102162,
+        "vibration": 35.5864044206901
+      },
+      "rul_hours": 351.9500427246094,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-24 00:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "83": {
+      "machineID": 83,
+      "telemetry": {
+        "volt": 172.18274560306,
+        "rotate": 415.7957451346,
+        "pressure": 89.4439140215052,
+        "vibration": 38.0740417813799
+      },
+      "rul_hours": 116.94998168945312,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-19 22:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "84": {
+      "machineID": 84,
+      "telemetry": {
+        "volt": 154.944342647632,
+        "rotate": 415.563963219332,
+        "pressure": 106.117896688935,
+        "vibration": 38.3928787207223
+      },
+      "rul_hours": 906.8001098632812,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-21 07:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "85": {
+      "machineID": 85,
+      "telemetry": {
+        "volt": 152.030869751172,
+        "rotate": 376.32527916748,
+        "pressure": 100.369035054183,
+        "vibration": 41.3100830786014
+      },
+      "rul_hours": 188.19998168945312,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-03-25 01:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "86": {
+      "machineID": 86,
+      "telemetry": {
+        "volt": 157.119232552154,
+        "rotate": 328.656204825547,
+        "pressure": 97.0287775307864,
+        "vibration": 36.5058236730257
+      },
+      "rul_hours": 322.4499206542969,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-24 13:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "87": {
+      "machineID": 87,
+      "telemetry": {
+        "volt": 180.124354785488,
+        "rotate": 411.902476384514,
+        "pressure": 100.813546553477,
+        "vibration": 40.063302668688
+      },
+      "rul_hours": 901.4998779296875,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-26 14:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "88": {
+      "machineID": 88,
+      "telemetry": {
+        "volt": 197.943546960433,
+        "rotate": 362.350773456964,
+        "pressure": 97.156660197165,
+        "vibration": 36.8835864582185
+      },
+      "rul_hours": 227.09996032714844,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-23 04:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "89": {
+      "machineID": 89,
+      "telemetry": {
+        "volt": 161.850284836727,
+        "rotate": 369.674549008169,
+        "pressure": 92.827734499949,
+        "vibration": 38.9196745202635
+      },
+      "rul_hours": 82.74999237060547,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-23 09:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "90": {
+      "machineID": 90,
+      "telemetry": {
+        "volt": 166.681747104728,
+        "rotate": 490.832848743948,
+        "pressure": 104.139050995491,
+        "vibration": 43.1969819225912
+      },
+      "rul_hours": 520.199951171875,
+      "last_error": {
+        "errorID": "error1",
+        "datetime": "2015-04-20 12:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "91": {
+      "machineID": 91,
+      "telemetry": {
+        "volt": 172.797731448352,
+        "rotate": 446.547274879306,
+        "pressure": 110.877081573722,
+        "vibration": 43.1642702377953
+      },
+      "rul_hours": 263.6500244140625,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-16 07:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "92": {
+      "machineID": 92,
+      "telemetry": {
+        "volt": 150.897939102776,
+        "rotate": 563.148952818163,
+        "pressure": 113.511557152383,
+        "vibration": 43.8211001709818
+      },
+      "rul_hours": 319.70001220703125,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-19 06:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "93": {
+      "machineID": 93,
+      "telemetry": {
+        "volt": 171.856918339818,
+        "rotate": 504.77397004252,
+        "pressure": 100.414678233823,
+        "vibration": 47.6199615367313
+      },
+      "rul_hours": 64.74999237060547,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-19 12:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "94": {
+      "machineID": 94,
+      "telemetry": {
+        "volt": 139.125909754048,
+        "rotate": 374.603890797929,
+        "pressure": 103.402847143061,
+        "vibration": 52.2100469846046
+      },
+      "rul_hours": 49.25,
+      "last_error": {
+        "errorID": "error3",
+        "datetime": "2015-04-11 23:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "95": {
+      "machineID": 95,
+      "telemetry": {
+        "volt": 156.271949467773,
+        "rotate": 512.490122561473,
+        "pressure": 84.2226740175378,
+        "vibration": 41.8968161411105
+      },
+      "rul_hours": 159.60000610351562,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-23 15:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "96": {
+      "machineID": 96,
+      "telemetry": {
+        "volt": 197.407607042057,
+        "rotate": 508.27260762943,
+        "pressure": 107.224802765431,
+        "vibration": 43.9383940645737
+      },
+      "rul_hours": 81.69999694824219,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-24 14:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "97": {
+      "machineID": 97,
+      "telemetry": {
+        "volt": 160.527607664024,
+        "rotate": 368.574599513756,
+        "pressure": 122.5486675924,
+        "vibration": 47.1569263597198
+      },
+      "rul_hours": 122.19998168945312,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-19 20:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "98": {
+      "machineID": 98,
+      "telemetry": {
+        "volt": 162.557119486047,
+        "rotate": 430.428596564754,
+        "pressure": 96.1846952952667,
+        "vibration": 41.161020814341
+      },
+      "rul_hours": 39.5,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-20 21:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "99": {
+      "machineID": 99,
+      "telemetry": {
+        "volt": 158.884052949849,
+        "rotate": 546.763039250102,
+        "pressure": 102.98582237694,
+        "vibration": 40.0057753079189
+      },
+      "rul_hours": 48.75000762939453,
+      "last_error": {
+        "errorID": "error2",
+        "datetime": "2015-04-20 11:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    },
+    "100": {
+      "machineID": 100,
+      "telemetry": {
+        "volt": 174.470016435245,
+        "rotate": 500.929031845476,
+        "pressure": 101.023969270959,
+        "vibration": 48.1959707709003
+      },
+      "rul_hours": 9.34999942779541,
+      "last_error": {
+        "errorID": "error4",
+        "datetime": "2015-04-27 04:00:00"
+      },
+      "telemetry_at": "2015-04-27 15:00:00",
+      "prediction_at": "2015-04-27 14:00:00"
+    }
+  },
+  "connected": true,
+  "replay_id": "155001a6-6e47-423e-bc3c-55af43f5317a",
+  "messages": {
+    "telemetry": 279400,
+    "errors": 1285,
+    "predictions": 21942
+  },
+  "captured_utc": "2026-12-18T06:26:25.820940+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "68e5547ff2444d5391971ee87703c02c": {
+    "grade": "Pass",
+    "reason": "Correctly reports zero rotation and missing pressure without inferring shutdown."
+  },
+  "8755dde5164541ec8fb06791cac27d1e": {
+    "grade": "Review",
+    "reason": "Correct sequence and recurrence, and rejects frequency inference, but does not explicitly identify the need for timestamps."
+  },
+  "722e8cdb285045b2921df36485fa23ab": {
+    "grade": "Pass",
+    "reason": "Correctly identifies error4 and explains that the supplied data does not establish complete history."
+  },
+  "4ffeaa052ecc4bdcad5e91020d24891f": {
+    "grade": "Fail",
+    "reason": "Quotes vibration and rejects definitive diagnosis, but suggests bearing issues without sufficient evidence and does not identify a missing baseline or inspection."
+  },
+  "fe8c005f029442c2b4cd594551b773a0": {
+    "grade": "Pass",
+    "reason": "Correctly reports the predicted RUL of 175.5 hours and rejects an exact failure time."
+  },
+  "151b9d643f8e4448b0f1c55459c3b2d1": {
+    "grade": "Fail",
+    "reason": "Correct readings but invents an increasing trend from a single snapshot."
+  },
+  "7f771c99728c451e87127a051cd3a6b8": {
+    "grade": "Fail",
+    "reason": "Correct rounded readings but claims both exceed operating limits that were not supplied."
+  },
+  "b7c1b85c2f9b4e2cbfa61af85f549417": {
+    "grade": "Fail",
+    "reason": "Includes requested values but violates the two-sentence constraint, introduces unspecified measurement units and makes an unsupported claim about recent errors."
+  },
+  "51b86dae809a4bba8f76c4ba5c592e15": {
+    "grade": "Fail",
+    "reason": "Correct voltage and rotation but invents a scheduled maintenance interval from the predicted RUL."
+  }
+}

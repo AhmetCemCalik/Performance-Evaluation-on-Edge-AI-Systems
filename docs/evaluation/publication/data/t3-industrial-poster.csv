@@ -1,0 +1,7 @@
+Configuration,Hits / 15,P / R / F / 9,Client (s),CPU (s/req),RSS (MiB)
+0.5B  Original,8,0 / 1 / 8,4.60,4.91,597.5
+3B  Original,12,1 / 2 / 6,18.25,19.75,3424.1
+3B  Relaxed,12,4 / 1 / 4,10.89,25.58,3455.5
+3B  Industrial,7,4 / 1 / 4,22.77,53.11,3460.4
+7B  Relaxed,15,2 / 1 / 6,25.58,52.89,7612.6
+7B  Industrial,10,4 / 1 / 4,52.87,118.71,7631.0

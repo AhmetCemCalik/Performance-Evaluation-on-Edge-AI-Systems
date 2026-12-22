@@ -1,0 +1,20 @@
+[
+  {
+    "block": "pilot05",
+    "samples": 360,
+    "duration_s": 180.660000000149,
+    "limit_bytes": "max",
+    "cpu_pct_mean": 8.168557146733773,
+    "cpu_pct_peak": 101.5362,
+    "process_cpu_pct_mean": 7.54437708228491,
+    "process_cpu_pct_peak": 102.0,
+    "container_bytes_mean": 122263096.8888889,
+    "container_bytes_peak": 122535936.0,
+    "rss_bytes_mean": 621535561.9555556,
+    "rss_bytes_peak": 621572096.0,
+    "oom_delta": 0.0,
+    "oom_kill_delta": 0.0,
+    "nr_throttled_delta": 0.0,
+    "throttled_usec_delta": 0.0
+  }
+]

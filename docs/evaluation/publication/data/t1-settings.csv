@@ -1,0 +1,11 @@
+Experiment,Model,System prompt,Threads,Context (tokens),Slots,Output cap (tokens),Steady requests
+Local sweep,0.5B,Generic,1–8,2048–8192,"1, 4",32–256,115
+Local sweep,3B,Generic,1–8,2048–8192,"1, 4",32–256,115
+Edge controlled,0.5B,Generic,1,1024,1,32–128,70
+Edge controlled,3B,Generic,1,1024,1,32–128,70
+Original,0.5B,Generic,1,1024,1,32 / 96,24
+Original,3B,Generic,1,1024,1,32 / 96,24
+Relaxed,3B,Generic,2,2048,1,64 / 256,24
+Industrial,3B,Industrial,2,2048,1,64 / 256,24
+Relaxed,7B,Generic,2,2048,1,64 / 256,24
+Industrial,7B,Industrial,2,2048,1,64 / 256,24

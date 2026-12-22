@@ -1,0 +1,61 @@
+
+@startuml
+hide footbox
+
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam BoxPadding 5
+skinparam defaultFontSize 14
+skinparam maxMessageSize 200
+skinparam sequenceArrowColor #084A87
+skinparam sequenceParticipantBorderColor #084A87
+skinparam sequenceParticipantBackgroundColor #EDF3F8
+
+<style>
+participant {
+    Padding 10
+    Margin 35
+}
+sequenceDiagram {
+    message {
+        Padding 2
+    }
+}
+</style>
+
+box "lab-raspi" #F4F7FA
+participant "Dataset\nProducer" as P
+participant "RUL\nProcessor" as R
+participant "ONNX\nRuntime" as O
+end box
+
+queue "NATS" as N
+
+box "edge-4" #E8F2FF
+participant "Dashboard" as D
+end box
+
+box "lab-test" #E8F8EF
+participant "LLM Service" as L
+end box
+
+actor User as U
+
+== Predictive Maintenance ==
+
+P -> N: Telemetry
+N -> R: Machine data
+R -> O: OIP inference
+O --> R: RUL
+R -> N: Predictions
+N -> D: Telemetry & RUL
+D --> U: WebSocket updates
+
+== LLM Inference ==
+
+U -> D: Question
+D -> L: HTTP: Prompt + context
+L --> D: SSE response
+D --> U: Streamed answer
+
+@enduml

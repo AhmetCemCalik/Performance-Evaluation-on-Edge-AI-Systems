@@ -1,0 +1,30 @@
+{
+  "attempts": 25,
+  "successful": 25,
+  "failed": 0,
+  "measured": 24,
+  "strict_hits": 12,
+  "warmup_cached": 0,
+  "reused": 24,
+  "no_reuse": 0,
+  "input_tokens": 3780,
+  "cached_tokens": 1003,
+  "prefill_tokens": 2777,
+  "output_tokens": 988,
+  "cache_percent": 26.534391534391535,
+  "decode_n": 24,
+  "active_cpu_pct": 199.96573875802997,
+  "cpu_s": 20.735416666666666,
+  "rss_mib": 3450.5859375,
+  "cgroup_mib": 1441.7109375,
+  "client_total_ms": 8397.599841933697,
+  "client_first_text_ms": 6535.353196319193,
+  "ttft_ms": 6435.633462504484,
+  "prefill_tokens_per_second": 20.698147477390187,
+  "decode_tokens_per_second": 8.247520082981968,
+  "semantic": {
+    "Pass": 3,
+    "Review": 1,
+    "Fail": 5
+  }
+}

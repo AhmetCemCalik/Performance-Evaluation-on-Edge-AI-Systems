@@ -1,4 +1,42 @@
-# Private deployment draft • operator review required
+# Historical LLM deployments
+
+These operator notes preserve earlier comparisons and first-install drafts. For the submitted system use the [final deployment guide](../rul-deployment/README.md). Never overwrite existing release tags or apply experimental settings to the shared deployment.
+
+## Industrial comparison on lab-test · operator only
+
+Use this section for **existing** services. The original first-install guide follows below.
+Run 3B first, then replace it with 7B. Confirm spare RAM and two available CPU threads,
+parent/container limits, swap and disk space before switching. For 7B allow at least
+4.68 GB just for the two files plus staging space. Confirm registry ID 3, both files
+mounted together, UID 10001 read access, and authorization for the gateway to use
+`rul-dashboard-llm/api-key`. Clear any stale inline key or command override securely.
+Keep the existing Service and routes unchanged.
+
+From the repository root, build and publish both updated registries of model pins once.
+
+```sh
+docker buildx build --platform linux/amd64,linux/arm64 -f docker/llama.Dockerfile -t accalik/industrial-llama:b11429-3 --push .
+docker buildx build --platform linux/amd64,linux/arm64 -f docker/llm-gateway.Dockerfile -t accalik/industrial-llm-gateway:0.3.0 --push .
+potctl deploy -n pot-demo -f rul-deployment/experiments/qwen25-7b-q4km.yaml
+```
+
+The 3B Model is already registered. Wait for the 7B artifact before selecting 7B.
+Drain requests and use stop-before-start replacement on the existing identities.
+Check that the old process has exited and only the selected model is mounted.
+Run the two deployment commands separately, waiting for runtime health before the gateway.
+
+```sh
+P=3b  # later repeat with P=7b
+potctl deploy -n pot-demo -f "rul-deployment/experiments/llama-$P-relaxed.yaml"
+potctl deploy -n pot-demo -f "rul-deployment/experiments/llm-gateway-$P-relaxed.yaml"
+potctl get microservices -n pot-demo
+```
+
+To roll back, restore the previous matched 3B runtime and gateway configuration
+with secure secret injection. Keep the shared Service. See the
+[industrial block commands](llm-benchmarking.md#relaxed-industrial-blocks).
+
+## Original standalone installation
 
 Only the authorized operator may perform these steps. Neither draft has been tested against
 Datasance. Keep these services independent of the producer, processor, ONNX and dashboard.
@@ -80,8 +118,8 @@ and pin approved immutable image digests wherever supported.
 
 ## Operator checklist
 
-1. Review only [llama.yaml](../rul-deployment/llama.yaml) and
-   [llm-gateway.yaml](../rul-deployment/llm-gateway.yaml). Replace all `REVIEW-` and
+1. Review only [llama.yaml](../rul-deployment/experiments/llama.yaml) and
+   [llm-gateway.yaml](../rul-deployment/experiments/llm-gateway.yaml). Replace all `REVIEW-` and
    `REGISTRY` values. Confirm the application, private registry selection, role, agent,
    architecture keys, volume mapping, schedule and private networking in your EdgeOps version.
    The existing manifests show both registry styles. Confirm which is appropriate.

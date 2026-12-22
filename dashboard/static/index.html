@@ -1,87 +1,138 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Industrial RUL · Monitor</title>
-<style>
-:root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#e9eef8;background:#0a101c;font-synthesis:none}*{box-sizing:border-box}body{margin:0}main{max-width:1320px;margin:0 auto;padding:32px 26px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.eyebrow{color:#80a5db;text-transform:uppercase;font-weight:800;letter-spacing:2px;font-size:11px}.head h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1.4px;margin:8px 0 6px}.muted{color:#8c9ab2;font-size:13px}.pill{padding:9px 14px;background:#192335;border:1px solid #2c3b54;border-radius:24px;color:#b8c5da;font-size:12px;display:flex;gap:8px;align-items:center}.dot{height:8px;width:8px;background:#f4b15a;border-radius:50%}.dot.live{background:#51d5aa}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0}.stat,.card{border:1px solid #28344a;background:linear-gradient(140deg,#151f31,#101829);border-radius:15px}.stat{padding:18px}.stat .num{font-size:29px;font-weight:760;letter-spacing:-1px;margin-top:9px}.stat .lbl{font-size:12px;color:#94a4bd}.section{display:flex;align-items:center;justify-content:space-between;margin:28px 0 15px}.section h2{font-size:17px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{padding:19px}.cardtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.id{font-size:17px;font-weight:740}.rul{font-size:31px;font-weight:780;letter-spacing:-1px;margin:14px 0 5px}.rul small{font-size:12px;letter-spacing:0;font-weight:500;color:#a6b6cf}.status{font-size:11px;padding:5px 9px;border-radius:8px;background:#263348;color:#afc4e4}.status.warn{background:#44311d;color:#f8c281}.status.danger{background:#4d2630;color:#ff9aab}.sensors{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #2c3850;margin-top:17px;padding-top:15px;gap:7px}.sensors b{font-size:14px;font-weight:600;display:block;margin-top:5px}.sensors span{font-size:10px;color:#91a0b7}.last{color:#7e92ae;font-size:11px;margin-top:15px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.group-select{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.group-select label{color:#94a4bd;font-size:12px}.group-select select{background:#192335;color:#e9eef8;border:1px solid #34465f;border-radius:10px;padding:9px 12px;font:inherit;min-width:190px}.group-select select:focus{outline:2px solid #80a5db;outline-offset:2px}.hint{padding:13px 16px;background:#142037;border:1px solid #293c5c;color:#9cb2d1;border-radius:10px;margin-top:24px;font-size:12px}.empty{color:#a7b4ca}@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:480px){main{padding:22px 15px}.sensors{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><main>
-<div class="top"><div class="head"><div class="eyebrow">DATASANCE / PREDICTIVE MAINTENANCE</div><h1>Machine health monitor</h1><div class="muted" id="subtitle">Group 3 · Machines 21–30 · Streaming machine state</div></div><div class="pill"><i class="dot" id="dot"></i><span id="conn">Connecting to dashboard…</span></div></div>
-<div class="stats"><div class="stat"><div class="lbl">Machines monitored</div><div class="num" id="count">10</div></div><div class="stat"><div class="lbl">Latest prediction batches</div><div class="num" id="preds">0</div></div><div class="stat"><div class="lbl">Telemetry received</div><div class="num" id="telemetry">0</div></div><div class="stat"><div class="lbl">Error events received</div><div class="num" id="errors">0</div></div></div>
-<div class="section"><h2>Machine overview</h2><div class="group-select"><label for="groupSelect">Displayed group</label><select id="groupSelect" aria-label="Select machine group"></select></div></div><div class="muted">Showing 10 of 100 monitored machines · RUL values are predicted hours</div><div class="grid" id="machines"></div>
-<div class="hint">All 100 machines are processed continuously. Changing the displayed group does not restart inference or the 600-hour warm-up. The dashboard holds only live state; values appear as messages arrive and reset when a new dataset replay starts. Predicted RUL hours are estimates, not measured time until failure.</div>
-</main><script>
-const root = document.getElementById('machines');
-const groupSelect = document.getElementById('groupSelect');
-let state = null;
-let ws;
-let selectedGroup = Number(localStorage.getItem('industrial-selected-group')) || 3;
-if (selectedGroup < 1 || selectedGroup > 10) selectedGroup = 3;
-for (let i = 1; i <= 10; i++) {
-  const opt = document.createElement('option');
-  opt.value = String(i);
-  opt.textContent = `Group ${i} · Machines ${(i - 1) * 10 + 1}–${i * 10}`;
-  groupSelect.append(opt);
-}
-groupSelect.value = String(selectedGroup);
-groupSelect.addEventListener('change', () => {
-  selectedGroup = Number(groupSelect.value);
-  localStorage.setItem('industrial-selected-group', String(selectedGroup));
-  if (state) render(state);
-});
-const fmt = (x, d = 1) => x == null ? '—' : Number(x).toLocaleString(undefined, {maximumFractionDigits:d,minimumFractionDigits:d});
-const text = (el, value) => {el.textContent = String(value);};
-function render(s) {
-  state = s;
-  const first = (selectedGroup - 1) * 10 + 1;
-  const last = first + 9;
-  text(document.getElementById('subtitle'), `Group ${selectedGroup} · Machines ${first}–${last} · Streaming machine state`);
-  text(document.getElementById('count'), s.machine_count || Object.keys(s.machines).length);
-  text(document.getElementById('preds'), s.messages.predictions.toLocaleString());
-  text(document.getElementById('telemetry'), s.messages.telemetry.toLocaleString());
-  text(document.getElementById('errors'), s.messages.errors.toLocaleString());
-  root.replaceChildren();
-  for (let mid = first; mid <= last; mid++) {
-    const m = s.machines[String(mid)];
-    if (!m) continue;
-    const card = document.createElement('article');
-    card.className = 'card';
-    const val = m.rul_hours;
-    const status = val == null ? 'Awaiting prediction' : val < 24 ? 'Low predicted RUL' : val < 72 ? 'Monitor closely' : 'Estimate available';
-    const cls = val == null ? '' : val < 24 ? 'danger' : val < 72 ? 'warn' : '';
-    const top = document.createElement('div'); top.className = 'cardtop';
-    const name = document.createElement('div'); name.className = 'id'; text(name, `Machine ${m.machineID}`);
-    const badge = document.createElement('span'); badge.className = 'status ' + cls; text(badge, status);
-    top.append(name, badge);
-    const rul = document.createElement('div'); rul.className = 'rul'; text(rul, fmt(val, 2));
-    const unit = document.createElement('small'); text(unit, ' hours RUL'); rul.append(unit);
-    const sensors = document.createElement('div'); sensors.className = 'sensors';
-    for (const [label, key] of [['Voltage','volt'], ['Rotation','rotate'], ['Pressure','pressure'], ['Vibration','vibration']]) {
-      const cell = document.createElement('div');
-      const k = document.createElement('span'); text(k, label);
-      const v = document.createElement('b'); text(v, fmt(m.telemetry?.[key], 1));
-      cell.append(k, v); sensors.append(cell);
-    }
-    const foot = document.createElement('div'); foot.className = 'last';
-    const t = document.createElement('span'); text(t, 'Prediction: ' + (m.prediction_at ?? 'not received'));
-    const e = document.createElement('span'); text(e, 'Latest error: ' + (m.last_error ? `${m.last_error.errorID} (${m.last_error.datetime})` : 'none observed'));
-    foot.append(t, e);
-    card.append(top, rul, sensors, foot); root.append(card);
-  }
-}
-function connect() {
-  const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
-  ws = new WebSocket(`${scheme}://${location.host}/ws`);
-  ws.onopen = () => {
-    text(document.getElementById('conn'), 'Receiving live updates');
-    document.getElementById('dot').classList.add('live');
-  };
-  ws.onmessage = event => { try { render(JSON.parse(event.data)); } catch (err) { console.error(err); } };
-  ws.onclose = () => {
-    text(document.getElementById('conn'), 'Reconnecting…');
-    document.getElementById('dot').classList.remove('live');
-    setTimeout(connect, 2000);
-  };
-  ws.onerror = () => ws.close();
-}
-fetch('/api/state').then(r => r.json()).then(render).catch(() => {});
-connect();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EdgeOps · Factory monitor</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script type="module" src="/static/dashboard.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+      <path fill="currentColor" d="M18 1 35 10 18 19 1 10Z"/>
+      <path fill="currentColor" d="M1 15l17 9 17-9v6l-17 9-17-9z" opacity=".78"/>
+      <path fill="currentColor" d="M1 25l17 9 17-9-17 5z" opacity=".45"/>
+    </svg>
+    EdgeOps
+  </div>
+  <span class="product">Predictive maintenance</span>
+  <div class="spacer"></div>
+  <div class="connection" id="connection"><i></i><span id="conn">Connecting</span></div>
+  <time id="clock"></time>
+  <button class="icon-only" id="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen" data-icon="fullscreen"></button>
+</header>
+<main>
+  <section class="panel floor" aria-label="Factory overview">
+    <div class="floor-head">
+      <h1>Factory floor</h1>
+      <div class="spacer"></div>
+      <div class="select-wrap"><span data-icon="layers"></span><select id="zone" aria-label="Focus production zone"><option value="0">All zones</option></select><span data-icon="down"></span></div>
+      <div class="switch">
+        <button id="map-tab" aria-pressed="true" title="Factory map" aria-label="Factory map" data-icon="cube"></button>
+        <button id="list-tab" aria-pressed="false" title="Machine list" aria-label="Machine list" data-icon="list"></button>
+      </div>
+    </div>
+    <div class="stats">
+      <span><i data-icon="machine"></i>Machines <b id="count">100</b></span>
+      <span><i data-icon="pulse"></i>Telemetry <b id="telemetry">—</b></span>
+      <span><i data-icon="chart"></i>Prediction batches <b id="preds">—</b></span>
+      <span><i data-icon="alert"></i>Error events <b id="errors">—</b></span>
+    </div>
+    <div class="stage" id="stage">
+      <svg id="factory" role="group" aria-label="Isometric factory. Select a machine, or use arrow keys and Enter."></svg>
+      <div id="tip" hidden></div>
+      <button class="overview" id="overview" hidden><span data-icon="back"></span>All zones</button>
+      <div class="zoom">
+        <button data-icon="minus" id="minus" aria-label="Zoom out" title="Zoom out"></button>
+        <output id="scale">100%</output>
+        <button data-icon="plus" id="plus" aria-label="Zoom in" title="Zoom in"></button>
+        <button data-icon="focus" id="reset" aria-label="Fit view" title="Fit view"></button>
+      </div>
+      <div class="orientation" aria-hidden="true"><svg viewBox="0 0 68 56">
+        <path d="M33 28V6m0 22 23 8m-23-8L15 41" fill="none" stroke="#95a5b2" stroke-width="1.5"/>
+        <circle cx="33" cy="28" r="3" fill="currentColor"/>
+        <text x="40" y="11">Z</text><text x="58" y="42">X</text><text x="6" y="49">Y</text>
+      </svg></div>
+    </div>
+    <div class="table-wrap" hidden>
+      <table>
+        <thead><tr><th>Machine</th><th>Zone</th><th>Predicted RUL</th><th>Voltage</th><th>Rotation</th><th>Pressure</th><th>Vibration</th><th>Latest error</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <strong>Predicted RUL</strong>
+      <span class="high"><i></i>≥ 72 h</span><span class="medium"><i></i>24 to &lt; 72 h</span>
+      <span class="low"><i></i>&lt; 24 h</span><span class="pending"><i></i>Unavailable</span>
+      <button id="info" class="icon-only" data-icon="info" aria-label="How predictions work" title="How predictions work" aria-expanded="false"></button>
+      <div id="note" hidden>All 100 machines are processed continuously. Focusing a zone only filters this view. Predictions require 600 hours of replay data to warm up. Each new replay resets live readings. ONNX estimates remaining useful life (RUL). These categories do not confirm machine health or measure time to failure.</div>
+    </div>
+  </section>
+
+  <aside>
+    <section class="panel inspector" aria-label="Machine inspection">
+      <div class="detail-head">
+        <span class="eyebrow"><span data-icon="focus"></span>Machine inspector</span>
+        <button class="icon-only" id="prev" aria-label="Previous machine" data-icon="left"></button>
+        <button class="icon-only" id="next" aria-label="Next machine" data-icon="right"></button>
+      </div>
+      <div class="identity">
+        <div>
+          <h2 id="name">Machine 021</h2>
+          <span class="location"><i data-icon="layers"></i><span id="group">Zone 03</span></span>
+        </div>
+        <svg id="preview" viewBox="-61 -82 122 119" aria-hidden="true"></svg>
+      </div>
+      <div class="estimate">
+        <div><span class="muted">Predicted RUL</span><div class="reading"><b id="rul">—</b> <small>h</small></div></div>
+        <span class="badge pending" id="category"><i></i><span id="status">Unavailable</span></span>
+      </div>
+      <div class="sensors">
+        <div><span data-icon="bolt"></span>Voltage<b id="volt">—</b></div>
+        <div><span data-icon="rotate"></span>Rotation<b id="rotate">—</b></div>
+        <div><span data-icon="gauge"></span>Pressure<b id="pressure">—</b></div>
+        <div><span data-icon="pulse"></span>Vibration<b id="vibration">—</b></div>
+      </div>
+      <dl class="details">
+        <div><dt>Latest error</dt><dd id="error">—</dd></div>
+        <div><dt>Telemetry</dt><dd id="telemetry-at">—</dd></div>
+        <div><dt>Prediction</dt><dd id="prediction-at">—</dd></div>
+      </dl>
+    </section>
+    <section class="panel assistant" id="assistant" aria-labelledby="assistant-title">
+      <div class="chat-title">
+        <span class="spark" data-icon="spark"></span><h2 id="assistant-title">AI assistant</h2>
+        <div class="spacer"></div>
+        <button class="icon-only" id="clear" aria-label="Clear conversation" title="Clear conversation" data-icon="trash"></button>
+        <button class="icon-only" id="expand" aria-label="Expand assistant" title="Expand assistant" data-icon="expand" aria-expanded="false"></button>
+      </div>
+      <div class="chat-body">
+        <div id="intro">
+          <p>Ask about telemetry or ONNX estimates.</p>
+          <div id="suggestions"></div>
+        </div>
+        <div id="history" role="log" aria-label="Questions and AI responses"></div>
+      </div>
+      <form id="chat-form">
+        <textarea id="question" aria-label="Question for AI assistant" placeholder="Ask a question…" maxlength="1200" rows="2" required></textarea>
+        <div class="compose-tools">
+          <label class="context"><i data-icon="link"></i>
+            <select id="context" aria-label="Question context">
+              <option value="machine">Machine 021</option><option value="general">General · no machine</option>
+            </select><i data-icon="down"></i>
+          </label>
+          <div class="spacer"></div>
+          <button type="button" id="suggest" data-icon="bulb" aria-label="Suggested prompts" title="Suggested prompts"></button>
+          <button type="submit" id="send" data-icon="send" aria-label="Send question" title="Send question"></button>
+          <button id="stop" type="button" hidden><span data-icon="stop"></span>Stop</button>
+        </div>
+      </form>
+      <div class="disclaimer">Each question starts fresh. Verify AI explanations.</div>
+    </section>
+  </aside>
+</main>
+<footer><span data-icon="info"></span><span>All 100 machines run continuously. Zone filters only change the view. RUL estimates appear after a 600-hour warm-up.</span></footer>
+</body>
+</html>

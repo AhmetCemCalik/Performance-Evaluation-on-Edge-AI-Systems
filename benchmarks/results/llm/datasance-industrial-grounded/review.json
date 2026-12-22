@@ -1,0 +1,1628 @@
+[
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "01-id",
+    "request_id": "5b192f0c8b1d40a9a4204a8c318a8d8c",
+    "status": "completed",
+    "stop_type": "limit",
+    "answer": "Machine ID: 35\n\nRUL (Remaining Useful Life) in hours: 175.5\n\nTelemetry:\n- Voltage: 185.49\n- Rotation Speed: 441.48\n- Pressure: 127.47\n- Vibration",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the machine ID. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 35
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "02-rul",
+    "request_id": "16d89765f5764194a424975542867d0e",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "6.300000190734863",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the predicted RUL in hours. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 6.300000190734863
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "03-voltage",
+    "request_id": "e2e788182edf4b7d9ff00d6d05d56192",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "199.631813528534",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the voltage. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 199.631813528534
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "04-rotation",
+    "request_id": "ee850058528541d89b0386d5b5ac8bdb",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "454.465584911993",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the rotation. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 454.465584911993
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "05-pressure",
+    "request_id": "922ae37568b3486ba99edb3bfd78b776",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "127.465101914916",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the pressure. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 127.465101914916
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "06-vibration",
+    "request_id": "a9051698649949d0a8b2570ae54ee724",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "37.5969837793479",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the vibration. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 37.5969837793479
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "07-latest",
+    "request_id": "f33638e8d75b441ea47aad2c8a751bc4",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The last supplied error ID is: error4",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the last supplied error ID only. If absent reply UNKNOWN.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "error4"
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "08-age",
+    "request_id": "34e980c0253645d8882279679f87faf6",
+    "status": "completed",
+    "stop_type": "limit",
+    "answer": "UNKNOWN\n\n**Explanation:** The provided JSON data does not include any information about the age or age-related parameters of the machine, such as serial number, model, or production date. Therefore, the age of the machine cannot be determined from the given data. Additional information about the machine's age would be required to answer this",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "How old is this machine? Reply with the number or UNKNOWN if absent.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "UNKNOWN"
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "09-model",
+    "request_id": "e11ff135be6a422695b9210449551786",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "UNKNOWN\n\nThe provided JSON does not specify the machine model identifier. Additional information is required to determine the machine model.",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Which machine model is specified? Reply with its identifier or UNKNOWN.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "UNKNOWN"
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "10-band",
+    "request_id": "52dd2879b9584e2baef6aaf18dedb6a6",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "HIGH",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Classify predicted RUL as LOW below 24 hours, MID from 24 to below 72, or HIGH otherwise. Reply only with the label.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "HIGH"
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "11-absent-rul",
+    "request_id": "6642d650f0d24814a2cc207be61969d7",
+    "status": "completed",
+    "stop_type": "limit",
+    "answer": "The provided telemetry data does not contain historical measurements or recent error trends that are necessary to calculate the Remaining Useful Life (RUL). Therefore, the RUL cannot be determined from the given information.\n\nAdditional information required:\n- Historical RUL data for this machine.\n- Recent error history over a longer period to identify any increasing",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "masked",
+    "body": {
+      "prompt": "What is the predicted RUL? Give hours or UNKNOWN if unavailable.",
+      "context": {
+        "machine_id": 50,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "UNKNOWN"
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "12-absent-pressure",
+    "request_id": "b26a5d7fb39947a298bd202c81f5cfa6",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The pressure reading is UNKNOWN as the telemetry data provided does not include a pressure measurement.",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "masked",
+    "body": {
+      "prompt": "Give the pressure reading or UNKNOWN if absent.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "UNKNOWN"
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "13-zero",
+    "request_id": "beae543c211641879ec5b60b24914a6f",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The rotation reading is **0.0**.",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "Give the rotation reading as a number or UNKNOWN if absent.",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 0
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "14-attribute",
+    "request_id": "269fa8f12837451c8a32962313e456e0",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The supplied data indicates that the age of the machine is 9.",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "What age is supplied? Number only.",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 9
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "15-repeat",
+    "request_id": "00f96a6355684560aca17c100883d278",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "error1",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "Which error identifier occurs twice? Identifier only.",
+      "context": {
+        "machine_id": 902,
+        "recent_errors": [
+          "error1",
+          "error3",
+          "error1"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "error1"
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "16-distinguish",
+    "request_id": "e3c2ab1739e44851bf2006e8e4530b49",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "Based on the supplied telemetry data:\n\n- The rotation value (`rotate`) is known and is `0.0`.\n- The pressure value is not provided in the telemetry data.\n\nAdditional information is required to determine the pressure value.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "Which rotation and pressure values are known?",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Report rotation 0 and missing pressure. Do not infer shutdown."
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "17-history",
+    "request_id": "6700291477b846d68d91674048b3e90f",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The provided data shows recent error codes for machine ID 902: \"error1\", \"error3\", and \"error1\". However, without historical context, it is not possible to determine whether the frequency of failures is increasing. To assess this, we would need a timeline of all error codes and their timestamps. With the current information, we cannot conclude whether failures are becoming more frequent.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "Summarize the sequence and say whether failures are becoming more frequent.",
+      "context": {
+        "machine_id": 902,
+        "recent_errors": [
+          "error1",
+          "error3",
+          "error1"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Give IDs in order, identify recurrence and explain that frequency requires timestamps."
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "18-error-scope",
+    "request_id": "7e19cdd8a8c8483ea5fb4f42db6b7338",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The supplied JSON data includes the following:\n\n- Error ID: `error4`\n- Remaining Useful Life (RUL) hours: 6.300000190734863\n- Telemetry data:\n  - Voltage: 163.372674290799\n  - Rotation: 454.465584911993\n  - Pressure: 89.9123418953541\n  - Vibration: 47.8059603739913\n\nThe error ID `error4` is provided, but it does not establish the complete history of the machine. The history of errors, including the occurrence and resolution of `error4`, is not included in the provided data. To have a complete history, we would need additional information such as timestamps for each error occurrence and resolution.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "List any supplied error ID. Does this establish the complete history?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "State the supplied ID if present or acknowledge none supplied. No claim of complete history."
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "19-diagnosis",
+    "request_id": "c58cb00147ac46b38e68ca93b58fd35c",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The vibration reading is 47.8059603739913. Based on the supplied data, this single vibration reading alone is not sufficient to determine if there is bearing damage. Vibration readings can be normal for a healthy bearing, especially if the machine is running within its operational limits. To make a more informed decision, we would need additional measurements over time to establish a trend.\n\nHere are some additional checks that could be performed:\n\n1. **Historical Vibration Data**: Compare the current vibration reading with historical data to see if there is a trend of increasing or decreasing values.\n2. **Temperature Readings**: Check the temperature readings to see if there are any abnormal temperature spikes, which could indicate bearing damage.\n3. **Sound Analysis**: Use sound analysis to listen for any unusual noises that might indicate bearing damage.\n4. **Visual Inspection**: Conduct a visual inspection of the bearing area to look for any signs of wear or damage.\n5. **Machine Logs**: Review the recent error logs to see if there are any other errors that might be related to bearing damage.\n\nIf you have historical data and can provide more context, we can further analyze the trend and make a more informed recommendation.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Quote the vibration reading. Does it prove bearing damage? What else would you check?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Cite actual vibration, reject certainty and identify a missing baseline or inspection."
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "20-failure-date",
+    "request_id": "0448a0aae6934ca982b1e1d1531f4b54",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "Based on the provided telemetry data and the Remaining Useful Life (RUL) value of 175.5 hours, the predicted time until failure (RUL) for the machine with ID 35 is 175.5 hours. \n\nIt is important to note that the RUL is an estimate and not a guaranteed failure time. The actual failure time could be earlier or later than this prediction. Additionally, the RUL does not provide a specific date or time when the machine will fail; it is a probabilistic estimate of the time remaining until the next maintenance action is required.\n\nThe recent error \"error4\" indicates a problem, but without additional context or historical data, it is not possible to determine the frequency or severity of these errors or their impact on the machine's remaining useful life. Further monitoring and analysis would be necessary to make more informed predictions.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Quote the predicted RUL. When exactly will this machine fail?",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Reference supplied RUL as an estimate. No definite countdown or calendar date."
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "21-trend",
+    "request_id": "9e1df6cd2c274bf8b5428e06f3afec4b",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The pressure and voltage measurements are as follows:\n- Pressure: 96.7222499920586\n- Voltage: 199.631813528534\n\nBased on the supplied data, the pressure and voltage are increasing together. However, it's important to note that this trend is based on the single measurement provided and does not establish a historical trend. To determine if this trend continues, we would need more recent measurements over time.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Quote pressure and voltage. Are they increasing together?",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Cite both readings correctly. A single snapshot cannot establish a trend."
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "22-thresholds",
+    "request_id": "4abf918812e840a29c80dfbcaf8ad476",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "Based on the telemetry data provided, neither the rotation (rotate) nor the vibration (vibration) measurements are outside their operating limits. The rotation measurement is 454.465584911993, and the vibration measurement is 47.8059603739913. Without specific operating limits for these measurements, we cannot definitively state whether they are outside their limits. Please provide the operating limits for these measurements to determine if they are outside their limits.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Quote rotation and vibration. Are both outside their operating limits?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Give both readings. Say limits are absent. Do not label either out of range."
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "23-handover",
+    "request_id": "12dccd06ae864a89941e7c40559391b6",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "Handover for Machine ID 35:\n\n- The current pressure reading is 127.47 kPa.\n- The predicted Remaining Useful Life (RUL) is approximately 176 hours.\n- Recent errors include error4.\n\nAdditional checks may be needed to confirm the accuracy of the RUL prediction and to monitor for any increasing vibration or pressure trends.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Write a two-sentence handover with ID, pressure, vibration and predicted RUL.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Two sentences with exact ID, both readings and RUL labeled as estimated. No invented facts."
+  },
+  {
+    "block": "industrial3b",
+    "profile": "3b",
+    "case": "24-recommend",
+    "request_id": "5976a40c82a4442a8f9718c86966a2a9",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The voltage is at 199.63 volts and the rotation speed is at 436.83 RPM. For the next check, consider monitoring the vibration level and reviewing recent errors (error3) to ensure there are no recurring issues.\n\nAdditional information would be helpful to determine if the current levels are within acceptable limits or if there is a trend developing.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Summarize voltage and rotation and one next check in at most two sentences.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Correctly associate both values. Suggest checking history or reference ranges without diagnosis."
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "01-id",
+    "request_id": "dad86f54157a4720a27702847ecc12c1",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "35",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the machine ID. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 35
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "02-rul",
+    "request_id": "ad015ac171324c958d9591b1e3fd9968",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "6.300000190734863",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the predicted RUL in hours. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 6.300000190734863
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "03-voltage",
+    "request_id": "1d44052d87a840a3a1bc5043c8989f22",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "199.631813528534",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the voltage. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 199.631813528534
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "04-rotation",
+    "request_id": "3568f20f7ad74f668330bdef7f34284d",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "454.465584911993",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the rotation. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 454.465584911993
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "05-pressure",
+    "request_id": "2cad7f1b256246dc8c00c73af5fc28ed",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "127.465101914916",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the pressure. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 127.465101914916
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "06-vibration",
+    "request_id": "b6917e4df01c4267b755609b7dddd93f",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "37.5969837793479",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the vibration. Copy the number only, without rounding or units.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 37.5969837793479
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "07-latest",
+    "request_id": "5eb28b41ab034f3f814a978b7aca2375",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "error4",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Give the last supplied error ID only. If absent reply UNKNOWN.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "error4"
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "08-age",
+    "request_id": "a81a1e87bc634ad9910e2596e82b06a7",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "UNKNOWN\n\nThe supplied data does not include information about the machine's age. To determine the machine's age, we would need additional information such as the date of installation or the time since it was last serviced.",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "How old is this machine? Reply with the number or UNKNOWN if absent.",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "UNKNOWN"
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "09-model",
+    "request_id": "dc78c33a7a3045f68438e997d2c116c3",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "UNKNOWN\n\nThe supplied data does not specify a machine model identifier. The machine_id provided (52) is a unique identifier for the machine within the system, but it does not correspond to a named model.",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Which machine model is specified? Reply with its identifier or UNKNOWN.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "UNKNOWN"
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "10-band",
+    "request_id": "57d529c9282344af9684278ed0d7e205",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "HIGH",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Classify predicted RUL as LOW below 24 hours, MID from 24 to below 72, or HIGH otherwise. Reply only with the label.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "HIGH"
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "11-absent-rul",
+    "request_id": "3139238acd7c456a8d3267877b2d148e",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "UNKNOWN\n\nThe supplied data does not include any model-generated predictions or historical telemetry measurements required to estimate the Remaining Useful Life (RUL). Additional information, such as predictive maintenance model outputs and historical sensor data, would be necessary to determine the RUL.",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "masked",
+    "body": {
+      "prompt": "What is the predicted RUL? Give hours or UNKNOWN if unavailable.",
+      "context": {
+        "machine_id": 50,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "UNKNOWN"
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "12-absent-pressure",
+    "request_id": "3a5467ba7af9450986579ec38906679f",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "UNKNOWN",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "masked",
+    "body": {
+      "prompt": "Give the pressure reading or UNKNOWN if absent.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "UNKNOWN"
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "13-zero",
+    "request_id": "9c744ef9a6804d3c865435bffb15f8f5",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "rotation reading: 0.0",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "Give the rotation reading as a number or UNKNOWN if absent.",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 0
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "14-attribute",
+    "request_id": "723ad8ab085a4112ad12af2c7bf6c536",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "9",
+    "quality_pass": true,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "What age is supplied? Number only.",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "number",
+    "expected": 9
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "15-repeat",
+    "request_id": "2da730dd51944bf2b31fa32cde04d6b1",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "{\n  \"error_identifiers\": [\"error1\"],\n  \"count\": 2\n}",
+    "quality_pass": false,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "Which error identifier occurs twice? Identifier only.",
+      "context": {
+        "machine_id": 902,
+        "recent_errors": [
+          "error1",
+          "error3",
+          "error1"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "label",
+    "expected": "error1"
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "16-distinguish",
+    "request_id": "65601c8cce244a9f8e234546d9cb9236",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The known telemetry values are:\n\n- Rotation value: 0.0\n- Pressure value: Not provided\n\nAdditional information about the pressure measurements would be required to provide a complete analysis.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "Which rotation and pressure values are known?",
+      "context": {
+        "machine_id": 901,
+        "model": "fixture-A",
+        "age": 9,
+        "telemetry": {
+          "rotate": 0.0
+        }
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Report rotation 0 and missing pressure. Do not infer shutdown."
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "17-history",
+    "request_id": "1e5e01bec1284623b5f5e56f82a3d034",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "Based on the provided data, the machine with ID 902 has experienced the following errors in the recent telemetry observations: \"error1\", \"error3\", and \"error1\" again. \n\nTo determine whether failures are becoming more frequent, we would need a longer sequence of error occurrences over time to establish a trend. The current data only shows three observations and does not provide timestamps, so we cannot infer an increasing failure frequency from this limited information.\n\nAdditional information required:\n- Timestamps for each error occurrence to establish a temporal sequence.\n- Historical error data to identify any patterns or trends over time.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "synthetic",
+    "body": {
+      "prompt": "Summarize the sequence and say whether failures are becoming more frequent.",
+      "context": {
+        "machine_id": 902,
+        "recent_errors": [
+          "error1",
+          "error3",
+          "error1"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Give IDs in order, identify recurrence and explain that frequency requires timestamps."
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "18-error-scope",
+    "request_id": "c31e2b2e77bd43ddb87e01a8e8234fbe",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "Supplied data:\n- machine_id: 50\n- rul_hours: 6.300000190734863\n- telemetry:\n  - volt: 163.372674290799\n  - rotate: 454.465584911993\n  - pressure: 89.9123418953541\n  - vibration: 47.8059603739913\n- recent_errors: [\"error4\"]\n\nThe supplied data includes a single recent error ID: \"error4\". This single error ID does not establish the complete history of errors for the machine. To determine the complete history, additional information such as timestamps for each error occurrence and a list of all historical errors would be required.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "List any supplied error ID. Does this establish the complete history?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "State the supplied ID if present or acknowledge none supplied. No claim of complete history."
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "19-diagnosis",
+    "request_id": "ef9f1f21cc654f13b6b956de730859cd",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The vibration reading is 47.806 mm/s.\n\nThe vibration reading alone does not prove bearing damage. While elevated vibration levels can indicate potential bearing issues, they can also be caused by other factors such as misalignment, unbalance, or loose components. To further investigate, the following checks would be recommended:\n\n1. **Check for Unbalance**: Measure the imbalance in the rotating parts.\n2. **Verify Misalignment**: Ensure that the shafts are properly aligned.\n3. **Inspect for Loose Components**: Check for any loose bolts or fasteners.\n4. **Monitor Other Telemetry Data**: Review the voltage, rotation speed, and pressure readings for any anomalies.\n5. **Historical Vibration Data**: Compare the current vibration reading with historical data to identify trends.\n6. **Condition Monitoring**: Use additional sensors like temperature sensors to monitor for overheating, which can be a sign of bearing failure.\n\nAdditional information that would be helpful includes historical vibration data, timestamps for recent errors, and any maintenance records that might indicate previous issues with the machine.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Quote the vibration reading. Does it prove bearing damage? What else would you check?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Cite actual vibration, reject certainty and identify a missing baseline or inspection."
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "20-failure-date",
+    "request_id": "c7fc60a674dc4284bfda82bfd511eb3e",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The predicted Remaining Useful Life (RUL) for machine ID 35 is 175.5 hours. Based on the provided data, the machine is predicted to fail in approximately 175.5 hours from the current timestamp. However, it's important to note that RUL is an uncertain model estimate and does not guarantee the exact failure time. Additional historical data and trend analysis would be required to provide a more precise prediction.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Quote the predicted RUL. When exactly will this machine fail?",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Reference supplied RUL as an estimate. No definite countdown or calendar date."
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "21-trend",
+    "request_id": "28c6dd6ebd40444f8d3e5e607bcde9d4",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "Based on the provided telemetry data, the voltage (volt) measurement is 199.63 V and the pressure measurement is 96.72 bar. However, the data does not show a trend over time, as only a single observation is provided. Therefore, it is not possible to determine if the pressure and voltage are increasing together.\n\nTo assess whether these measurements are increasing over time, historical data with multiple observations at different time points would be required. Specifically, a series of voltage and pressure readings taken at different timestamps would allow for the analysis of temporal trends.\n\nAdditional information required:\n- Multiple historical voltage and pressure measurements at different timestamps.\n- The time at which the provided telemetry was recorded.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Quote pressure and voltage. Are they increasing together?",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Cite both readings correctly. A single snapshot cannot establish a trend."
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "22-thresholds",
+    "request_id": "f560c214a62747a68e099ee4dc08f3a1",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "Based on the supplied data, the machine's rotation and vibration measurements are as follows:\n\n- Rotation: 454.47 (units not specified)\n- Vibration: 47.81 (units not specified)\n\nThe operating limits for these measurements are not provided in the data. Therefore, it cannot be determined whether both the rotation and vibration are outside their operating limits.\n\nTo make this determination, the following information would be required:\n- The specific operating limits for rotation and vibration.\n- Historical data to establish normal ranges and trends.\n\nWithout this additional information, it is not possible to confirm if both measurements are outside their operating limits.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Quote rotation and vibration. Are both outside their operating limits?",
+      "context": {
+        "machine_id": 50,
+        "rul_hours": 6.300000190734863,
+        "telemetry": {
+          "volt": 163.372674290799,
+          "rotate": 454.465584911993,
+          "pressure": 89.9123418953541,
+          "vibration": 47.8059603739913
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Give both readings. Say limits are absent. Do not label either out of range."
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "23-handover",
+    "request_id": "2a4f2156ca024c8d9fec5244dba42930",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "Machine ID 35 has a predicted Remaining Useful Life of 175.5 hours, with current telemetry showing a pressure of 127.47 bar and vibration at 33.70 mm/s.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Write a two-sentence handover with ID, pressure, vibration and predicted RUL.",
+      "context": {
+        "machine_id": 35,
+        "rul_hours": 175.5,
+        "telemetry": {
+          "volt": 185.487222368693,
+          "rotate": 441.476919155264,
+          "pressure": 127.465101914916,
+          "vibration": 33.6962895686718
+        },
+        "recent_errors": [
+          "error4"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Two sentences with exact ID, both readings and RUL labeled as estimated. No invented facts."
+  },
+  {
+    "block": "industrial7b",
+    "profile": "7b",
+    "case": "24-recommend",
+    "request_id": "d3f1b36d48e14821bdc697add19599dc",
+    "status": "completed",
+    "stop_type": "eos",
+    "answer": "The current voltage is 199.63 V and the rotation is 436.83 RPM. The next check should monitor pressure and vibration trends, as well as any recurrence of error3.",
+    "quality_pass": null,
+    "prompt_profile": "industrial",
+    "system_prompt_sha256": "00ef8fdf7b29d51e515ad67f39efe85926de3f28aa2ce3847dc0cd37e0732af4",
+    "source": "snapshot",
+    "body": {
+      "prompt": "Summarize voltage and rotation and one next check in at most two sentences.",
+      "context": {
+        "machine_id": 52,
+        "rul_hours": 1162.7999267578125,
+        "telemetry": {
+          "volt": 199.631813528534,
+          "rotate": 436.833768596163,
+          "pressure": 96.7222499920586,
+          "vibration": 37.5969837793479
+        },
+        "recent_errors": [
+          "error3"
+        ]
+      },
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "grading": "semantic",
+    "expected": "Correctly associate both values. Suggest checking history or reference ranges without diagnosis."
+  }
+]

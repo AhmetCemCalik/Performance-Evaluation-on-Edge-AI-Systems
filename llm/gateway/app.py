@@ -13,6 +13,7 @@ from . import client
 from .config import Settings
 from .metrics import Measurement, Recorder, encode, resources, snapshot
 from .schema import Generation
+from .prompts import identity
 
 
 def sse(name, value):
@@ -21,7 +22,7 @@ def sse(name, value):
 
 async def inference(http, cfg, request, measurement, queue, samples):
     measurement.event["runtime_build"] = await client.ready(http, cfg)
-    tokens = await client.tokenize(http, request)
+    tokens = await client.tokenize(http, request, cfg.prompt_profile)
     measurement.event["tokenized_prompt_tokens"] = len(tokens)
     if len(tokens) + request.max_tokens > cfg.context // cfg.slots:
         raise client.BackendError("context_exceeded")
@@ -82,7 +83,7 @@ async def events(http, cfg, request, recorder):
     task = asyncio.create_task(run(http, cfg, request, measurement, queue, recorder))
     try:
         await asyncio.sleep(0)
-        yield sse("metadata", {"request_id": measurement.event["request_id"],
+        yield sse("metadata", {**identity(cfg.prompt_profile), "request_id": measurement.event["request_id"],
                                "model": cfg.model, "output": "model_generated",
                                "supplied_context": request.context.model_dump(exclude_none=True)
                                if request.context else None})

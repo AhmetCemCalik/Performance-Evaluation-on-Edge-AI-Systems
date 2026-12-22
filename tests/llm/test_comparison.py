@@ -1,6 +1,9 @@
 import os
+import hashlib
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from llm.gateway.config import PROFILES, Settings
@@ -10,7 +13,7 @@ from benchmarks.llm.report import stats
 
 class Profiles(unittest.TestCase):
     def test_pins(self):
-        self.assertEqual(set(PROFILES), {"0.5b", "3b"})
+        self.assertEqual(set(PROFILES), {"0.5b", "3b", "7b"})
         self.assertEqual(Settings(), Settings.for_profile("0.5b"))
         for name, p in PROFILES.items():
             with patch.dict(os.environ, {"LLM_PROFILE": name, "LLM_CACHE_PROMPT": "true"}, clear=True):
@@ -18,7 +21,13 @@ class Profiles(unittest.TestCase):
             self.assertEqual(cfg.model, p.model)
             self.assertIn(p.sha256, cfg.alias)
             self.assertTrue(cfg.metadata()["cache_prompt"])
-            self.assertTrue(p.path.name.endswith("-q4_k_m.gguf"))
+            if name == "7b":
+                self.assertTrue(p.path.name.endswith("-q4_k_m-00001-of-00002.gguf"))
+                self.assertEqual(p.second_filename, p.filename.replace("00001", "00002"))
+                self.assertEqual(cfg.metadata()["second_sha256"], p.second_sha256)
+            else:
+                self.assertTrue(p.path.name.endswith("-q4_k_m.gguf"))
+                self.assertNotIn("second_sha256", cfg.metadata())
             self.assertEqual(len(p.revision), 40)
 
     def test_conflicts(self):
@@ -39,6 +48,37 @@ class Profiles(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Unknown LLM_PROFILE", result.stderr)
+
+    def test_split_profile_verifies_both_before_launch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            p = PROFILES["7b"]
+            for name in ("server.sh", "profile.sh"):
+                (folder/name).write_bytes((Path("llm")/name).read_bytes())
+            # Replace only the pins in the temporary registry with fixture digests.
+            pins = Path("llm/profiles.tsv").read_text()
+            pins = pins.replace(p.sha256, hashlib.sha256(b"one").hexdigest())
+            pins = pins.replace(p.second_sha256, hashlib.sha256(b"two").hexdigest())
+            (folder/"profiles.tsv").write_text(pins)
+            (folder/p.filename).write_bytes(b"one")
+            fake = folder/"server"
+            fake.write_text('#!/bin/sh\nif [ "$1" = --version ]; then echo "build 11429"; else echo "$@"; fi\n')
+            fake.chmod(0o700)
+
+            def launch():
+                return subprocess.run(["sh", "server.sh"], cwd=folder, text=True, capture_output=True,
+                                      env=dict(PATH=os.environ["PATH"], LLM_PROFILE="7b",
+                                               LLM_MODEL_DIR=tmp, LLM_BINARY=str(fake)))
+
+            self.assertIn("Missing GGUF", launch().stderr)
+            (folder/p.second_filename).write_bytes(b"wrong")
+            self.assertIn("SHA-256 mismatch", launch().stderr)
+            (folder/p.second_filename).write_bytes(b"two")
+            result = launch()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("--model "+str(folder/p.filename), result.stdout)
+            self.assertIn("--device none --gpu-layers 0", result.stdout)
+            self.assertIn("--threads 2 --threads-batch 2 --parallel 1 --ctx-size 2048", result.stdout)
 
 
 class Comparison(unittest.TestCase):

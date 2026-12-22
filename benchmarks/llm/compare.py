@@ -157,7 +157,8 @@ def options():
 async def main():
     args = options()
     host = hardware()
-    for p in PROFILES.values():
+    paired = {key: PROFILES[key] for key in ("0.5b", "3b")}
+    for p in paired.values():
         if not p.path.is_file():
             raise SystemExit(f"Missing {p.path}. Download both profiles before comparing.")
     if not host["logical_cpus"] or host["logical_cpus"] < 4:
@@ -170,13 +171,13 @@ async def main():
     runs = list(plan(args.primary, args.secondary, host["logical_cpus"]))
     info = dict(host=host, settings=vars(args), runtime=BUILD, started=started.isoformat(),
                 command="python -m benchmarks.llm.compare " + shlex.join(sys.argv[1:]),
-                profiles={name: vars(p) for name, p in PROFILES.items()},
-                planned_launches=len(runs) * len(PROFILES), completed_launches=0,
+                profiles={name: vars(p) for name, p in paired.items()},
+                planned_launches=len(runs) * len(paired), completed_launches=0,
                 skipped=[] if host["logical_cpus"] >= 8 else ["threads-8"], failures=[])
     for index, run in enumerate(runs):
         # Alternate order for consecutive cases. The previous child is reaped by
         # local_stack before another can start, even if a request failed.
-        for name in list(PROFILES)[::1 if index % 2 == 0 else -1]:
+        for name in list(paired)[::1 if index % 2 == 0 else -1]:
             try:
                 await run_case(folder, name, run, args.warmups, rows, hashes)
                 info["completed_launches"] += 1

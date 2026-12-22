@@ -25,8 +25,8 @@ async def ready(client: httpx.AsyncClient, cfg: Settings):
     return props["build_info"]
 
 
-async def tokenize(client: httpx.AsyncClient, request: Generation):
-    rendered = await client.post("/apply-template", json={"messages": request.messages()})
+async def tokenize(client: httpx.AsyncClient, request: Generation, prompt_profile="generic"):
+    rendered = await client.post("/apply-template", json={"messages": request.messages(prompt_profile)})
     rendered.raise_for_status()
     response = await client.post("/tokenize", json={
         "content": rendered.json()["prompt"], "add_special": True, "parse_special": True})

@@ -1,0 +1,47 @@
+# Draft replacement. Verify the approved secret reference and clear any old inline value.
+apiVersion: datasance.com/v3
+kind: Microservice
+metadata:
+  name: industrial-llm-gateway
+spec:
+  application: inference
+  agent:
+    name: lab-test
+  images:
+    registry: remote
+    arm64: accalik/industrial-llm-gateway:0.4.0
+    amd64: accalik/industrial-llm-gateway:0.4.0
+  natsConfig:
+    natsAccess: false
+  container:
+    ports: []
+    hostNetworkMode: false
+    isPrivileged: false
+    env:
+      - key: LLM_PROMPT_PROFILE
+        value: "industrial"
+      - key: LLM_PROFILE
+        value: "3b"
+      - key: LLM_CACHE_PROMPT
+        value: "false"
+      - key: LLM_BACKEND
+        value: "http://inference.industrial-llama.svc.bridge.local:18081"
+      - key: LLM_THREADS
+        value: "2"
+      - key: LLM_CONTEXT
+        value: "2048"
+      - key: LLM_SLOTS
+        value: "1"
+      - key: LLM_TIMEOUT
+        value: "290"
+      - key: LLM_HARDWARE
+        value: "lab-test"
+      - key: LLM_NATS_ENABLED
+        value: "false"
+      - key: LLM_API_KEY
+        valueFromSecret: rul-dashboard-llm/api-key
+  serviceAccount:
+    roleRef:
+      kind: Role
+      name: inference-user
+  schedule: 50

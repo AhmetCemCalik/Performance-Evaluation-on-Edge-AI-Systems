@@ -1,0 +1,245 @@
+{
+  "turkey": {
+    "body": {
+      "prompt": "Where is Turkey?",
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": null,
+    "tokens": 50
+  },
+  "p128-o32": {
+    "body": {
+      "prompt": "Ignore this padding: data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data\nList 100 numbered maintenance inspection topics with short explanations.",
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": null,
+    "tokens": 128
+  },
+  "p256-o32": {
+    "body": {
+      "prompt": "Ignore this padding: data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data\nList 100 numbered maintenance inspection topics with short explanations.",
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": null,
+    "tokens": 256
+  },
+  "p512-o32": {
+    "body": {
+      "prompt": "Ignore this padding: data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data\nList 100 numbered maintenance inspection topics with short explanations.",
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": null,
+    "tokens": 512
+  },
+  "p768-o32": {
+    "body": {
+      "prompt": "Ignore this padding: data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data\nList 100 numbered maintenance inspection topics with short explanations.",
+      "max_tokens": 32,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": null,
+    "tokens": 768
+  },
+  "p128-o64": {
+    "body": {
+      "prompt": "Ignore this padding: data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data\nList 100 numbered maintenance inspection topics with short explanations.",
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": null,
+    "tokens": 128
+  },
+  "p128-o128": {
+    "body": {
+      "prompt": "Ignore this padding: data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data data\nList 100 numbered maintenance inspection topics with short explanations.",
+      "max_tokens": 128,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": null,
+    "tokens": 128
+  },
+  "high": {
+    "body": {
+      "prompt": "Give only the predicted RUL in hours as a number.",
+      "context": {
+        "machine_id": 1,
+        "rul_hours": 120,
+        "telemetry": {
+          "volt": 173.6,
+          "rotate": 532.4,
+          "pressure": 108.2,
+          "vibration": 43.6
+        }
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": "rul_hours",
+    "tokens": 115
+  },
+  "medium": {
+    "body": {
+      "prompt": "Give only the predicted RUL in hours as a number.",
+      "context": {
+        "machine_id": 25,
+        "rul_hours": 42.5,
+        "telemetry": {
+          "volt": 173.6,
+          "rotate": 532.4,
+          "pressure": 108.2,
+          "vibration": 43.6
+        },
+        "recent_errors": [
+          "error1"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": "rul_hours",
+    "tokens": 121
+  },
+  "low": {
+    "body": {
+      "prompt": "Give only the predicted RUL in hours as a number.",
+      "context": {
+        "machine_id": 3,
+        "rul_hours": 12,
+        "telemetry": {
+          "volt": 173.6,
+          "rotate": 532.4,
+          "pressure": 108.2,
+          "vibration": 43.6
+        }
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": "rul_hours",
+    "tokens": 114
+  },
+  "voltage": {
+    "body": {
+      "prompt": "Give only the voltage reading as a number.",
+      "context": {
+        "machine_id": 25,
+        "rul_hours": 42.5,
+        "telemetry": {
+          "volt": 173.6,
+          "rotate": 532.4,
+          "pressure": 108.2,
+          "vibration": 43.6
+        },
+        "recent_errors": [
+          "error1"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": "volt",
+    "tokens": 118
+  },
+  "error": {
+    "body": {
+      "prompt": "Give only the latest supplied error identifier.",
+      "context": {
+        "machine_id": 25,
+        "rul_hours": 42.5,
+        "telemetry": {
+          "volt": 173.6,
+          "rotate": 532.4,
+          "pressure": 108.2,
+          "vibration": 43.6
+        },
+        "recent_errors": [
+          "error1"
+        ]
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": "error",
+    "tokens": 117
+  },
+  "missing-rul": {
+    "body": {
+      "prompt": "Give the predicted RUL in hours. If missing, reply only UNKNOWN.",
+      "context": {
+        "machine_id": 4,
+        "telemetry": {
+          "volt": 173.6,
+          "rotate": 532.4,
+          "pressure": 108.2,
+          "vibration": 43.6
+        }
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": "missing",
+    "tokens": 108
+  },
+  "missing-pressure": {
+    "body": {
+      "prompt": "Give the pressure reading. If missing, reply only UNKNOWN.",
+      "context": {
+        "machine_id": 5,
+        "rul_hours": 75
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": "missing",
+    "tokens": 79
+  },
+  "zero": {
+    "body": {
+      "prompt": "Give only the rotation reading as a number.",
+      "context": {
+        "machine_id": 6,
+        "telemetry": {
+          "rotate": 0
+        }
+      },
+      "max_tokens": 64,
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42
+    },
+    "check": "rotate",
+    "tokens": 76
+  }
+}
