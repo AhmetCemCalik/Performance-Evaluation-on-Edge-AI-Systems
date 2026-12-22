@@ -4,7 +4,7 @@
 Senior Project · 2026 · In collaboration with **Datasance**<br>
 **Author** Ahmet Cem Çalık · **Advisor** Bahri Atay Özgövde
 
-**[Final report (PDF)](docs/submission/final-report.pdf)** · **[Final poster (PDF)](docs/submission/final-poster.pdf)**
+**[Final report (PDF)](docs/submission/final-report.pdf)** · **[Final poster (PDF)](docs/submission/final-poster.pdf)** · **[Final Presentation Video](https://www.youtube.com/watch?v=KEWd6v0izuU)**
 
 [Experimental results](docs/evaluation/final-validation/) · [Figures and tables](docs/evaluation/publication/README.md) · [Architecture diagrams](docs/diagrams/) · [Deployment guide](rul-deployment/README.md)
 
