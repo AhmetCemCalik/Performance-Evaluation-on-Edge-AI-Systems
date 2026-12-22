@@ -1,0 +1,14 @@
+Measurement,Result,Basis
+Completed,25 / 25,Including separate warm-up
+Client response,8.40 s,To terminal metrics
+Client first text,6.54 s,First nonempty text
+Backend TTFT,6.44 s,From backend submission
+Prefill,20.70 tok/s,New input tokens only
+Decode,8.25 tok/s,"After token one, n = 24"
+Input / generated,3780 / 988,Token totals across cases
+Cached / new,1003 / 2777,26.5% of all input reused
+Reuse / zero reuse,24 / 0,Requests by runtime counters
+Active process CPU,200.0%,100% per logical core
+CPU cost,20.74 s/req,Bracketed process mean
+Peak process RSS,"3,450.6 MiB",Resident process pages
+Peak cgroup,"1,441.7 MiB",Container memory charges

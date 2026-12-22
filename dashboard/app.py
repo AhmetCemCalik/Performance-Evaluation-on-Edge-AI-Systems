@@ -12,8 +12,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import nats
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from . import assistant
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 log = logging.getLogger("industrial.dashboard")
@@ -46,7 +49,7 @@ state = {
 }
 retired_replays = set()
 watchers: set[asyncio.Queue] = set()
-change_event = asyncio.Event()
+change_event = None
 
 
 def snapshot():
@@ -66,7 +69,8 @@ def notify():
 
 def mark_changed():
     # Coalesce many NATS events into at most two WebSocket pushes per second.
-    change_event.set()
+    if change_event is not None:
+        change_event.set()
 
 
 async def broadcast_updates():
@@ -173,6 +177,9 @@ async def on_predictions(msg):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    global change_event
+    # Bind to Uvicorn's running loop, including on Python 3.9.
+    change_event = asyncio.Event()
     opts = {
         "servers": [os.environ["NATS_SERVER_URL"]],
         "name": "industrial-dashboard-all-groups",
@@ -206,6 +213,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Industrial RUL Dashboard", lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
+
+
+@app.post("/api/llm/generate")
+async def generate(request: Request):
+    return await assistant.generate(request, machines)
 
 
 @app.get("/")

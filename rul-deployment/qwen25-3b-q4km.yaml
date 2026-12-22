@@ -1,0 +1,11 @@
+apiVersion: datasance.com/v3
+kind: Model
+metadata:
+  name: qwen25-3b-q4km
+spec:
+  repo: Qwen/Qwen2.5-3B-Instruct-GGUF
+  registryId: 3
+  revision: 7dabda4d13d513e3e842b20f0d435c732f172cbe
+  format: gguf
+  files:
+    - qwen2.5-3b-instruct-q4_k_m.gguf

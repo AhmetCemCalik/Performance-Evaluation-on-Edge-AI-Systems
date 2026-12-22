@@ -1,0 +1,24 @@
+apiVersion: datasance.com/v3
+kind: Microservice
+metadata:
+  name: industrial-producer
+spec:
+  application: inference
+  agent:
+    name: lab-raspi
+  images:
+    registry: remote
+    arm64: docker.io/accalik/industrial-producer:1.0.5
+  natsConfig:
+    natsAccess: true
+  container:
+    commands:
+      - python
+      - scripts/producer.py
+      - --interval
+      - "0.5"
+  serviceAccount:
+    roleRef:
+      kind: Role
+      name: inference-user
+  schedule: 50

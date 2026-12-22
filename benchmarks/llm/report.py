@@ -355,4 +355,12 @@ def render(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    render(parser.parse_args().folder)
+    parser.add_argument("--remote", action="store_true")
+    parser.add_argument("--same-clock", action="store_true",
+                        help="Operator confirms gateway and sampler share a host UTC clock")
+    args = parser.parse_args()
+    if args.remote:
+        from .datasance import render_remote
+        render_remote(args.folder, same_clock=args.same_clock)
+    else:
+        render(args.folder)

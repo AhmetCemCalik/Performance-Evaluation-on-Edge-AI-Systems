@@ -1,0 +1,29 @@
+apiVersion: datasance.com/v3
+kind: Microservice
+metadata:
+  name: industrial-processor
+spec:
+  uuid: 9b187ec2-17f3-4661-a153-f4fe59d6b88f
+  application: inference
+  agent:
+    name: lab-raspi
+  images:
+    registry: 1
+    arm64: docker.io/accalik/industrial-processor:1.0.5
+  natsConfig:
+    natsAccess: true
+  container:
+    env:
+      - key: NATS_CREDS_PATH
+        value: /etc/nats/creds/inference/processor.creds
+      - key: NATS_SERVER_URL
+        value: nats://nats.default.svc.bridge.local:4222
+      - key: INFERENCE_URL
+        value: http://inference.engine:8000
+      - key: SERVICEACCOUNT_PATH
+        value: /var/run/secrets/edgelet.iofog.org/serviceaccount
+  schedule: 50
+  serviceAccount:
+    roleRef:
+      kind: Role
+      name: inference-user

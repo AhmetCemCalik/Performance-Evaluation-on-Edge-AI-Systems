@@ -1,0 +1,5 @@
+Model,Prefix,Cached tokens,TTFT (ms),Backend (ms),Peak RSS (MiB)
+0.5B,Fresh,0,781.7,1002.3,768.8
+0.5B,Reuse,492,68.8,288.1,770.1
+3B,Fresh,0,8205.9,9270.0,3927.4
+3B,Reuse,492,330.7,1374.4,3926.8

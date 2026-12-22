@@ -1,0 +1,9 @@
+Setting,Planned configuration
+Runtime,"llama.cpp b11429 on lab-test, CPU only"
+Capacity,"2 threads, 2048 tokens, 1 slot"
+Instructions,"Generic, with supplied machine context"
+Prefix reuse,"Requested per completion, checked via cache_n"
+Generation,"Temperature 0, top-p 1, seed 42"
+Output caps,64 strict / 256 semantic tokens
+Schedule,"1 separate warm-up, 24 cases in order, 3 s gaps"
+Access route,Dashboard client to gateway across agents

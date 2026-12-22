@@ -2,10 +2,12 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
+
+from .prompts import identity
 
 
 @dataclass(frozen=True)
@@ -15,6 +17,8 @@ class Profile:
     filename: str
     sha256: str
     license: str
+    second_filename: Optional[str] = None
+    second_sha256: Optional[str] = None
 
     @property
     def path(self):
@@ -47,12 +51,13 @@ class Settings(BaseModel):
     api_key: Optional[SecretStr] = Field(None, min_length=24)
     nats_enabled: bool = False
     cache_prompt: bool = False
+    prompt_profile: Literal["generic", "industrial"] = "generic"
     hardware: Optional[str] = None
 
     @classmethod
     def for_profile(cls, name, **kwargs):
         if name not in PROFILES:
-            raise ValueError("Unknown LLM_PROFILE. Select 0.5b or 3b.")
+            raise ValueError("Unknown LLM_PROFILE. Select 0.5b, 3b or 7b.")
         p = PROFILES[name]
         return cls(model=p.model, revision=p.revision, sha256=p.sha256, **kwargs)
 
@@ -87,8 +92,12 @@ class Settings(BaseModel):
         return f"sha-{self.sha256}-t{self.threads}-c{self.context}-p{self.slots}"
 
     def metadata(self):
-        return dict(model=self.model, revision=self.revision, quantization=self.quantization,
+        metadata = dict(**identity(self.prompt_profile), model=self.model, revision=self.revision, quantization=self.quantization,
                     sha256=self.sha256, threads=self.threads, threads_batch=self.threads,
                     context=self.context, slots=self.slots, context_per_slot=self.context // self.slots,
                     runtime=BUILD, batch=512, ubatch=256, gpu_layers=0, cache_prompt=self.cache_prompt,
                     hardware=self.hardware)
+        for profile in PROFILES.values():
+            if profile.sha256 == self.sha256 and profile.second_sha256:
+                metadata["second_sha256"] = profile.second_sha256
+        return metadata

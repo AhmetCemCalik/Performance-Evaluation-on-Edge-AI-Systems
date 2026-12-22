@@ -1,6 +1,5 @@
 """An isolated local server and loopback ASGI gateway for benchmarks and smoke tests."""
 import asyncio
-import json
 import os
 import platform
 import socket
@@ -12,9 +11,10 @@ from dataclasses import dataclass
 import httpx
 import uvicorn
 
+from .stream import events
 from .gateway.app import create_app
 from .gateway.client import ready
-from .gateway.config import MODEL_PATH, Settings
+from .gateway.config import MODEL_PATH, PROFILES, Settings
 
 
 @dataclass
@@ -42,6 +42,9 @@ async def local_stack(settings, model_path=MODEL_PATH, *, mock_port=None, log=No
                LLM_MODEL_PATH=str(model_path.resolve()), LLM_SHA256=settings.sha256,
                LLM_CONTEXT=str(settings.context), LLM_THREADS=str(settings.threads),
                LLM_SLOTS=str(settings.slots))
+    for name, profile in PROFILES.items():
+        if settings.sha256 == profile.sha256:
+            env["LLM_PROFILE"] = name
     start = time.perf_counter()
     with subprocess.Popen(["sh", "llm/server.sh"], env=env, stderr=log, stdout=subprocess.DEVNULL) as proc:
         try:
@@ -97,15 +100,11 @@ async def collect(gateway, request):
     parts, event, request_id = [], None, None
     async with gateway.stream("POST", "/generate", json=request.model_dump(exclude_none=True)) as r:
         r.raise_for_status()
-        async for line in r.aiter_lines():
-            if line.startswith("event: "):
-                event = line[7:]
-            elif line.startswith("data: "):
-                data = json.loads(line[6:])
-                if event == "metadata":
-                    request_id = data["request_id"]
-                elif event == "generated":
-                    parts.append(data["text"])
-                elif event == "metrics" and request_id == data["request_id"]:
-                    return parts, data
+        async for event, data in events(r):
+            if event == "metadata":
+                request_id = data["request_id"]
+            elif event == "generated":
+                parts.append(data["text"])
+            elif event == "metrics" and request_id == data["request_id"]:
+                return parts, data
     raise ValueError("Missing terminal metrics")

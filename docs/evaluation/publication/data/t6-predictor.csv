@@ -1,0 +1,6 @@
+Comparison,Measure,Result
+Forest vs. target,MAE,10.96 h
+Forest vs. target,R²,0.9830
+ONNX vs. forest,Mean absolute gap,8.00e-06 h
+ONNX vs. forest,Max absolute gap,1.46e-04 h
+ONNX vs. forest,Gap > 0.01 h,"0 / 10,000"

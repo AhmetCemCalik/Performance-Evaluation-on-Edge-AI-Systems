@@ -1,0 +1,12 @@
+# Root context for the producer and processor. Other images have their own allowlists.
+**
+!scripts/
+scripts/**
+!scripts/producer.py
+!scripts/processor.py
+!scripts/feature_engineering.py
+!scripts/inference_client.py
+!PdM_telemetry.csv
+!PdM_machines.csv
+!PdM_errors.csv
+!rul_features.json

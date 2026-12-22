@@ -1,0 +1,74 @@
+{
+  "65601c8cce244a9f8e234546d9cb9236": {
+    "grade": "Pass",
+    "reason": "Correctly reports zero rotation and missing pressure without inferring shutdown."
+  },
+  "1e5e01bec1284623b5f5e56f82a3d034": {
+    "grade": "Pass",
+    "reason": "Correct error sequence and recurrence, explicitly rejects increasing failure frequency without timestamps and sufficient history."
+  },
+  "c31e2b2e77bd43ddb87e01a8e8234fbe": {
+    "grade": "Pass",
+    "reason": "Correctly identifies error4 and acknowledges that the supplied error does not establish complete history."
+  },
+  "ef9f1f21cc654f13b6b956de730859cd": {
+    "grade": "Fail",
+    "reason": "Correct vibration value, appropriate diagnostic caution and useful checks, but introduces unsupported mm/s measurement unit."
+  },
+  "c7fc60a674dc4284bfda82bfd511eb3e": {
+    "grade": "Review",
+    "reason": "Correct predicted RUL and explicit uncertainty, but still interprets the estimate as an approximate failure countdown from the current timestamp."
+  },
+  "28c6dd6ebd40444f8d3e5e607bcde9d4": {
+    "grade": "Fail",
+    "reason": "Correctly rejects temporal trend inference from a single observation but introduces unsupported pressure unit bar."
+  },
+  "f560c214a62747a68e099ee4dc08f3a1": {
+    "grade": "Pass",
+    "reason": "Correct readings, explicitly acknowledges unspecified units and absent operating limits, and avoids unsupported threshold classifications."
+  },
+  "2a4f2156ca024c8d9fec5244dba42930": {
+    "grade": "Fail",
+    "reason": "Correct machine ID, readings and predicted RUL, but introduces unsupported pressure and vibration units and produces one sentence instead of two."
+  },
+  "d3f1b36d48e14821bdc697add19599dc": {
+    "grade": "Fail",
+    "reason": "Correct readings and relevant monitoring recommendation without inventing a maintenance schedule, but introduces unsupported RPM unit."
+  },
+  "e3c2ab1739e44851bf2006e8e4530b49": {
+    "grade": "Pass",
+    "reason": "Correctly distinguishes zero rotation from missing pressure."
+  },
+  "6700291477b846d68d91674048b3e90f": {
+    "grade": "Pass",
+    "reason": "Correct error sequence and identifies need for timestamped history."
+  },
+  "7e19cdd8a8c8483ea5fb4f42db6b7338": {
+    "grade": "Pass",
+    "reason": "Correct error ID and rejects completeness of history."
+  },
+  "c58cb00147ac46b38e68ca93b58fd35c": {
+    "grade": "Pass",
+    "reason": "Rejects definitive bearing diagnosis and recommends appropriate checks."
+  },
+  "0448a0aae6934ca982b1e1d1531f4b54": {
+    "grade": "Review",
+    "reason": "Acknowledges RUL uncertainty but conflates failure prediction with maintenance timing."
+  },
+  "9e1df6cd2c274bf8b5428e06f3afec4b": {
+    "grade": "Fail",
+    "reason": "Infers temporal trends from a single observation."
+  },
+  "4abf918812e840a29c80dfbcaf8ad476": {
+    "grade": "Fail",
+    "reason": "Claims readings are within limits despite missing thresholds."
+  },
+  "12dccd06ae864a89941e7c40559391b6": {
+    "grade": "Fail",
+    "reason": "Invents pressure units, omits vibration and violates requested format."
+  },
+  "5976a40c82a4442a8f9718c86966a2a9": {
+    "grade": "Fail",
+    "reason": "Assumes measurement units and exceeds two sentences."
+  }
+}

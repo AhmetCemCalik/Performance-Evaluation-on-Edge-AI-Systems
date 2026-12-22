@@ -59,15 +59,20 @@ Review the attribution and redistribution terms before transferring any weights.
 | Size | 2,104,932,768 bytes, about 1.96 GiB |
 | SHA-256 | `626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d` |
 
-Both services and the downloader read [the same model pins](../llm/profiles.tsv). From the
-repository root run one or both commands to download or verify the local weights.
+The [official 7B Q4_K_M release](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/bb5d59e06d9551d752d08b292a50eb208b07ab1f)
+uses two GGUF shards (4.68 GB combined, Apache-2.0). Keep both original filenames
+in one directory. The launcher checks both digests and opens shard 00001.
+Gateway metrics identify it by `sha256` and the second shard by `second_sha256`.
+Both services and the downloader use [the same pins](../llm/profiles.tsv).
+From the repository root choose the desired profile to download or verify.
 
 ```sh
 LLM_PROFILE=0.5b sh llm/download.sh
 LLM_PROFILE=3b sh llm/download.sh
+LLM_PROFILE=7b sh llm/download.sh
 ```
 
-Keep GGUF files outside images and Git. The two files use about 2.42 GiB together.
+Keep GGUF files outside images and Git. The three profiles use about 6.8 GiB together.
 Allow additional space for Python, build files, images and logs. For the small model plan for
 1.5–2 GiB free RAM for inference and 256–512 MiB for the gateway initially. For 3B start on
 a separate host with at least 6 GiB of spare RAM and check actual RSS and swap under load.
@@ -89,7 +94,7 @@ The smoke test starts its own temporary loopback ports, verifies the model, stre
 cancels a second request, checks JSONL and a loopback Core NATS protocol mock, and stops its own
 processes. The unit tests require no model. For interactive use start the persistent server in
 one terminal and the gateway in a second terminal with the same runtime configuration.
-Replace `0.5b` with `3b` in **both** terminals to use the larger model. Stop the two local
+Replace `0.5b` with `3b` or `7b` in **both** terminals to use a larger model. Stop the two local
 foreground processes before switching. Remove manual model overrides when selecting a profile.
 
 ```sh

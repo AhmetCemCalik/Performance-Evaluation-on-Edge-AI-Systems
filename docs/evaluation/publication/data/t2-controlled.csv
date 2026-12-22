@@ -1,0 +1,5 @@
+Model,Client location,Client (s),Client p95 (s),Backend (s),TTFT (s),Prefill (tok/s),Decode (tok/s),Decode (ms/step)
+0.5B,Gateway,4.250,4.275,4.205,2.548,50.32,18.72,53.41
+0.5B,Dashboard,4.294,4.323,4.198,2.544,50.38,18.74,53.35
+3B,Gateway,16.215,16.252,16.171,10.622,12.05,5.60,178.71
+3B,Dashboard,16.256,16.319,16.164,10.629,12.05,5.61,178.39

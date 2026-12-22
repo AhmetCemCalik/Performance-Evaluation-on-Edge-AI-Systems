@@ -1,7 +1,11 @@
 # macOS, local editor settings and notebook checkpoints
 .DS_Store
-/.vscode/settings.json
+.vscode/
 .idea/
+*.iml
+Thumbs.db
+Desktop.ini
+._*
 .ipynb_checkpoints/
 *.swp
 *~
@@ -10,6 +14,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-*/
 venv/
 env/
 .pytest_cache/
@@ -19,6 +24,8 @@ env/
 .nox/
 
 # Local configuration and credentials
+/.local/
+.envrc
 .env
 .env.*
 !.env.example
@@ -35,11 +42,25 @@ env/
 *.pem
 *.p12
 *.pfx
-/.aws/
-/.kube/
-/secrets/
-/credentials.json
-/secrets.json
+.aws/
+.kube/
+.docker/
+.netrc
+.npmrc
+.pypirc
+.token_seed*
+secrets/
+credentials.*
+secrets.*
+*secret*.yaml
+*secret*.yml
+*.local.yaml
+*.local.yml
+*-backup.yaml
+*-backup.yml
+!*.example.yaml
+!*.example.yml
+!*.example.json
 /config.local.*
 !/config.local.example.*
 
@@ -54,15 +75,27 @@ node_modules/
 logs/
 /tmp/
 
-# Generated test and benchmark results
+# Test coverage and disposable local work
 .coverage
 .coverage.*
 htmlcov/
 .benchmarks/
-benchmarks/results/
-benchmarks/reports/
-/benchmark_results/
-/reports/generated/
+.cache/
+.buildx/
+.ipython/
+
+# Keep the checked benchmark blocks, public extracts and validation reports.
+# Terminal bundles duplicate the raw records. The evidence inventory covers those records.
+*.paste
+*.capture
+*.csv.stop
+/benchmarks/results/llm/mpl/
+/benchmarks/results/llm/events.jsonl
+/benchmarks/results/llm/smoke-*.jsonl
+/benchmarks/results/llm/pilot-be88811f/
+/benchmarks/results/llm/20261217T110102Z-7ee8d5e3/
+/benchmarks/results/llm/20261217T110702Z-30af5513/
+/benchmarks/results/llm/datasance-v2/prompt05-incorrect.jsonl.bak
 
 # Local model artifacts
 *.gguf

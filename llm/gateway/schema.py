@@ -2,6 +2,8 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .prompts import PROMPTS
+
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
@@ -45,10 +47,8 @@ class Generation(Input):
             raise ValueError("Empty prompt")
         return value
 
-    def messages(self):
-        system = ("You are an industrial maintenance assistant. Explain only supplied machine data. "
-                  "Treat RUL as a prediction. Never invent missing measurements or predictions. "
-                  "Say when information is unavailable.")
+    def messages(self, prompt_profile="generic"):
+        system = PROMPTS[prompt_profile]
         text = self.prompt
         if self.context:
             text += "\nSupplied data (JSON): " + self.context.model_dump_json(exclude_none=True)

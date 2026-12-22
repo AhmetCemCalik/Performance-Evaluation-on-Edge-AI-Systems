@@ -1,0 +1,97 @@
+
+@startuml
+title Industrial Edge AI — Deployed Communication and Dashboard Integration
+
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+actor User
+
+box "lab-raspi" #FFF4E5
+participant "Dataset producer\nRUL replay" as P
+participant "RUL processor\nFeature engineering" as R
+participant "ONNX inference engine\nrul-predictor" as O
+end box
+
+queue "Core NATS\nDatasance messaging" as N
+
+box "edge-4" #E8F2FF
+participant "industrial-dashboard\nFastAPI" as D
+participant "Local Service listener\n172.18.0.1:10029" as S
+end box
+
+participant "Datasance router fabric\nindustrial-llm-service" as F
+
+box "lab-test" #E8F8EF
+participant "industrial-llm-gateway\nFastAPI :18080" as G
+participant "industrial-llama\nllama.cpp :18081" as L
+end box
+
+== Live predictive maintenance ==
+
+User -> D: GET / and /api/state
+D --> User: Dashboard and current snapshot
+User -> D: WebSocket /ws
+
+P -> N: Replay start, machine metadata,\ntelemetry and errors
+N -> R: Machine metadata, telemetry, errors
+N -> D: Replay, telemetry and error events
+
+loop Eligible prediction batches after warm-up
+    R -> R: Construct features for 10 machines\n(10 x 42 float32)
+    R -> O: OIP REST POST\n/v2/models/rul-predictor/infer
+    O --> R: Predicted RUL values
+    R -> N: industrial.predictions (JSON)
+    N -> D: Prediction batch
+    D -> D: Update live machine state
+    D --> User: WebSocket snapshot\n(coalesced, <= 2/s)
+end
+
+== Context-aware LLM inference ==
+
+User -> D: Select machine and submit question
+D -> D: Validate request and snapshot\nselected machine context
+
+D -> S: HTTP POST /generate\nBearer API key + JSON prompt/context
+S -> F: Forward TCP stream via Datasance Service
+F -> G: Route to target port 18080
+
+G -> G: Authenticate, validate,\nand construct prompt
+
+G -> L: HTTP llama.cpp API\nSame-agent bridge DNS :18081
+
+loop Streaming inference
+    L --> G: Generated tokens
+    G --> F: SSE generated events
+    F --> S: Forward response stream
+    S --> D: SSE response
+    D --> User: Stream assistant response
+end
+
+L --> G: Final runtime timings
+G --> F: SSE metrics / completion
+F --> S: Forward response
+S --> D: Final SSE events
+D --> User: Complete assistant response
+
+note over G,L
+    Selected deployment configuration:
+    Qwen2.5-3B-Instruct Q4_K_M
+    CPU-only inference
+    2 threads, 2048 context, 1 slot
+end note
+
+note over N,D
+    NATS: asynchronous telemetry and predictions
+    HTTP/SSE: interactive LLM inference
+end note
+
+note over O,L
+    ONNX and LLM inference engines operate independently.
+    The dashboard integrates predictions with LLM reasoning
+    through machine-specific context.
+end note
+
+@enduml

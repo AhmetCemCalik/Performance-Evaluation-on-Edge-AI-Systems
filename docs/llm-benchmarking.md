@@ -1,11 +1,13 @@
 # CPU benchmark protocol
 
+The submitted runs are archived in [the results tree](../benchmarks/results/llm/). Run new experiments only in an isolated research copy with unused output paths. Review captures and raw responses privately before staging anything. See [the project overview](../README.md) for offline verification and [the experiment log](evaluation/experiment-log.md) for the final protocol.
+
 ## Paired Qwen2.5 0.5B and 3B comparison
 
 Install [both verified GGUFs](llm-setup.md#choose-a-profile) and the pinned CPU runtime first.
 Run in a quiet local environment with at least four logical CPUs. No pre-existing services
 are needed. The driver alternates which model goes first, reaps each process before starting
-the next and writes a new ignored directory under `benchmarks/results/llm/`.
+the next and writes a new directory under `benchmarks/results/llm/`.
 
 ```sh
 python -m pip install -r benchmarks/llm/requirements.txt
@@ -93,7 +95,7 @@ aggregate counters for cross-checking. No per-request values are inferred from t
 
 ## Results and repeatability
 
-Each run creates a new ignored directory under `benchmarks/results/llm/`.
+Each run creates a new directory under `benchmarks/results/llm/`.
 
 - `events.jsonl` records gateway events. `requests.csv` and `requests.json` add phase,
   case, wave, wave duration, target and request hash. Use request IDs to join.
@@ -136,3 +138,251 @@ F uses the same simple arithmetic question for each file and records exact match
 expected integer. This catches basic regressions only. A representative reviewed set of
 maintenance questions, factuality and abstention checks is needed before comparing
 industrial answer quality. Verify labels and licensing independently for each model.
+
+## Datasance evaluation (operator controlled)
+
+Use the existing gateway with one thread, one slot, 1024 context, cache off and b11429.
+Reserve a quiet window. The runner serializes its own requests only. Run one block
+at a time and review results before continuing. No service changes are required.
+
+### Prepare locally
+
+From the repository root with the existing benchmark virtual environment active,
+generate two shell paste blocks. Each creates a private temporary directory,
+verifies the files, and enters that directory. They require a POSIX shell,
+mktemp, base64, gzip, wc and sha256sum. The clients also need Python and HTTPX.
+
+```sh
+D=benchmarks/results/llm/datasance-v2
+mkdir -p "$D/raw"
+python -m benchmarks.llm.transfer client > "$D/client.paste"
+python -m benchmarks.llm.transfer sampler > "$D/sampler.paste"
+```
+
+Use separate interactive sessions. Copy a complete paste block from the Mac
+with `pbcopy < "$D/sampler.paste"` or `pbcopy < "$D/client.paste"`.
+Paste into the corresponding session and wait for “Verified files” before
+continuing. Keep sessions open until export. If the shell drops a large paste,
+enter the opening lines, then each heredoc and checksum, then the closing lines.
+Never paste a key. The client reads the existing container environment.
+
+### Resource preflight and pilot
+
+1. Open `potctl exec microservice inference/industrial-llama -n pot-demo`.
+   Paste the sampler block. Run `sh resources.sh preflight`. Check cpu.max,
+   memory headroom, previous OOM and throttling counters. Blank fields mean
+   unavailable. Confirm the cgroup scope. Host-visible MemAvailable is separate.
+   Missing utilities or counters should be reported, without changing the image.
+2. Open `potctl exec microservice inference/industrial-dashboard -n pot-demo`.
+   Paste the client block and check `python -B remote.py --help`.
+3. Prepare both shells and the client command **before** starting capture.
+   Check that preflight reports membership=1, a unique PID, a 19-digit unix_ns
+   value and readable counters. Keep the same host clock for gateway and runtime.
+   Save the preflight output separately for provenance. Use a fresh stem for each
+   block. In the llama session run
+
+```sh
+B=pilot05b
+sh resources.sh capture "$B.csv" 600 & sampler=$!
+sleep 6
+kill -0 "$sampler" && echo READY
+```
+
+4. After READY, immediately run one block in the client session.
+
+```sh
+python -B remote.py dashboard pilot pilot05b.jsonl --profile 0.5b
+```
+
+5. As soon as the client finishes (also on error), return to the same llama
+   shell. Signal only the file-based sampler, then wait for the post-roll.
+
+```sh
+: > "$B.csv.stop"
+wait "$sampler" && echo COMPLETE
+```
+
+Sampling is every 500 ms plus collection overhead. The sampler takes 13 tail
+samples (about six seconds), then exits. The cap of 600 samples (~5 minutes)
+is a safety ceiling. Capture accepts 30–3600 samples including the tail.
+A cap exit or interrupted capture lacks the final marker and is incomplete.
+Use the matching filename in both shells. Never run two blocks simultaneously.
+
+The pilot uses “Where is Turkey?” twice for warm-up and five times for measurement.
+The client sends bearer-authenticated POSTs to the configured LLM_GATEWAY_URL.
+One request runs at a time, with three seconds between attempts, a 190-second
+deadline and no retries. Authorization, busy, identity, configuration or context
+errors stop the block, as do two consecutive failures. Interrupt with Ctrl+C
+if necessary. Each attempt is flushed separately. Use fresh filenames each run.
+If resource sampling ends early, treat coverage as partial.
+
+### Retrieve and analyze
+
+After completion run `sh export.sh pilot05b.jsonl` in the dashboard session
+and `sh export.sh pilot05b.csv` in the runtime session. For each, copy only the
+BEGIN-LLM through END-LLM lines inclusive, including the checksum. On the Mac
+use the first command after copying the client output and the second after
+copying the sampler output. Alternatively save each block in a plain text file.
+Skip the sampler capture and CSV import if unavailable.
+
+```sh
+pbpaste > "$D/client.capture"
+pbpaste > "$D/sampler.capture"
+python -m benchmarks.llm.transfer import "$D/client.capture" "$D/raw/pilot05b.jsonl"
+python -m benchmarks.llm.transfer import "$D/sampler.capture" "$D/raw/pilot05b.csv"
+python -m benchmarks.llm.report --remote --same-clock "$D"
+```
+
+Exports are SHA-256 verified and capped at 512 KiB for JSONL and 1 MiB for CSV
+before compression. Mixed deadlines require identical pacing, complete successful
+blocks and every attempt below the shortest deadline. Use matching
+file stems for each request block and its resource window. If interrupted, export
+completed lines only. Re-run the report after each import. Check validation.json
+for partial schedules and failures, then report.md, comparison.csv, requests.json
+and performance.png. Resource windows include idle gaps and sampler overhead.
+Resource summaries and timelines separate container usage from process RSS
+and CPU. CPU 100% means one core. The lifetime peak may predate the run.
+Use --same-clock only after confirming the gateway and runtime share a UTC
+clock on lab-test. Omit it for unknown timing. The gateway timestamp plus
+gateway_elapsed_ms estimates backend end. Subtract total_latency_ms for start.
+Client wall time is not used for alignment. The sampler records Unix ns and
+uptime. Stages 1/2/3 denote capture, tail and clean end. Analysis requires
+at least 5 s before/after, no >1 s gaps or >50 ms wall/uptime divergence,
+stable identity and a successful full request schedule. Legacy uptime-only
+windows cannot be aligned.
+
+Whole-window CPU includes idle time. Idle CPU uses complete intervals in the
+outer five-second margins. Active CPU uses complete intervals inside steady
+backend windows with a 50 ms guard. Costs sum counter deltas from samples
+bracketing each steady window and divide by requests or actual generated
+tokens. They include prefill and possible boundary work. Treat these as block
+estimates under exclusive use. Do not infer exact per-request or decode-only
+CPU cost. Inspect raw counters and timestamps for interference before publishing.
+The preflight checks cgroup v2 membership and reports GGUF mapping RSS/PSS
+if readable. File-backed RSS and cgroup file charges can differ.
+
+### Later blocks, each separately authorized
+
+The industrial command below describes the original v1 protocol. For the
+completed frozen v2 study and offline figures see the [experiment log](evaluation/experiment-log.md).
+
+For gateway-local measurements open
+`potctl exec microservice inference/industrial-llm-gateway -n pot-demo` and
+paste the client block. The gateway location uses loopback port 18080.
+Run each command separately, never as an unattended list.
+
+| Location | Command | Warm-up + measured |
+|---|---|---|
+| Gateway | `python -B remote.py gateway primary gw05.jsonl --profile 0.5b` | 2 + 20 |
+| Dashboard | `python -B remote.py dashboard primary edge05.jsonl --profile 0.5b` | 2 + 20 |
+| Dashboard | `python -B remote.py dashboard prompt prompt05.jsonl --profile 0.5b` | 1 + 15 |
+| Dashboard | `python -B remote.py dashboard completion output05.jsonl --profile 0.5b` | 1 + 10 |
+| Dashboard | `python -B remote.py dashboard industrial industrial05.jsonl --profile 0.5b` | 1 + 24 |
+
+Each sensitivity block warms up its first case. Primary is 128 input / 32 output
+limit. Prompt varies input to 256, 512 and 768. Completion varies the cap to 64
+and 128. Industrial repeats eight structured cases three times and checks strict
+single-value answers including UNKNOWN and zero. These checks do not assess
+open-ended explanation quality. All requests use temperature 0, top-p 1 and
+seed 42. Frozen Qwen ChatML counts include system, context and assistant prefix.
+The gateway's returned counts must agree. Local rendering differences stop a block.
+
+Keep the same bundle, case order and pacing for later comparisons. Before a manual
+3B switch verify licensing, spare host RAM (project planning margin 6 GiB),
+container limits, storage, swap and OOM headroom. Review both profiles, managed
+model attachment and explicit GGUF path. Only after manual verification, use
+`--profile 3b` with new filenames. The flag selects expectations only.
+Import the resulting blocks under the same raw directory for paired tables.
+
+## Relaxed industrial blocks
+
+Use the [in-place switch](llm-deployment.md#industrial-comparison-on-lab-test--operator-only).
+Both profiles use 2 threads, context 2048, 1 CPU slot, no cache and the same frozen
+questions, contexts, grading and order. Only the caps change to 64 strict / 256 semantic.
+Compare the new 3B and 7B directly. Relative to historical 3B, threads and context
+also change. No new snapshot is needed.
+
+**Mac**, repository root, activated environment. Keep this shell open.
+
+```sh
+umask 077
+D=benchmarks/results/llm/datasance-industrial-relaxed
+python -m benchmarks.llm.relaxed
+pbcopy < "$D/client.paste"
+```
+
+Open `potctl exec microservice inference/industrial-dashboard -n pot-demo` in another terminal
+and paste. After verification, run this smoke check in that **dashboard shell**.
+Set P consistently in each shell. For the second run change 3b to 7b.
+
+```sh
+P=3b
+python -B - "$P" <<'PY'
+import asyncio, sys, time, remote as r
+async def smoke():
+    task = r.workload(r.RELAXED)["01-id"]
+    row = dict(profile=sys.argv[1], experiment=r.RELAXED)
+    async with r.gateway("dashboard", 300) as client:
+        print((await client.get("/health")).raise_for_status().json())
+        start = time.perf_counter()
+        await r.receive(client, row, task, set(), lambda: (time.perf_counter()-start)*1000)
+        assert row["status"] == "completed", row.get("error")
+        print(row["model"], row["threads"], row["context"], row["completion_tokens"], row["stop_type"])
+asyncio.run(smoke())
+PY
+```
+
+On the Mac run `pbcopy < "$D/sampler.paste"`. Open a fresh
+`potctl exec microservice inference/industrial-llama -n pot-demo` after each switch,
+paste, then run in the **runtime shell**. Check membership, headroom and counters
+before starting capture.
+
+```sh
+P=3b
+B=industrial$P
+sh resources.sh preflight
+sh resources.sh capture "$B.csv" 3600 & sampler=$!
+sleep 6
+kill -0 "$sampler" && echo READY
+```
+
+At READY run in the **dashboard shell**. One warm-up and 24 measured requests run
+sequentially. The client uses the gateway directly, bypassing the dashboard UI cap.
+
+```sh
+python -B remote.py dashboard industrial-relaxed "industrial$P.jsonl" --profile "$P" --timeout 300
+```
+
+Immediately on return, even on failure, run in the **runtime shell**.
+
+```sh
+: > "$B.csv.stop"
+wait "$sampler"
+sh export.sh "$B.csv"
+```
+
+Copy the marked block, then on the **Mac** run the first four commands below.
+Next in the dashboard shell run `sh export.sh "industrial$P.jsonl"` and copy its
+marked block before the second import. Confirm the shared gateway/runtime clock
+before using `--same-clock`. A sampler cap exit (~30 minutes) means incomplete coverage.
+
+```sh
+P=3b
+B=industrial$P
+pbpaste > "$D/$B-sampler.capture"
+python -m benchmarks.llm.transfer import "$D/$B-sampler.capture" "$D/raw/$B.csv"
+# After copying the dashboard block
+pbpaste > "$D/$B-client.capture"
+python -m benchmarks.llm.transfer import "$D/$B-client.capture" "$D/raw/$B.jsonl"
+python -m benchmarks.llm.report --remote --same-clock "$D"
+python -m benchmarks.llm.relaxed
+```
+
+Review `validation.json` and `review.json` before switching. Give the AI reviewer
+the nine semantic entries per profile with model and block labels hidden. Require
+every frozen criterion and no unsupported claim for Pass. Use Fail for clear misses
+and Review for ambiguity. Judge only visible text. Record the AI-assisted assessments
+in `$D/semantic.json`, keyed by request ID, each value an object with `grade` and
+a short `reason`. Rerun `python -m benchmarks.llm.relaxed` to refresh
+`docs/evaluation/figures/09-relaxed-quality.{png,pdf}`. Keep these judgments
+provisional until human review.

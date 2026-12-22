@@ -77,7 +77,7 @@ async def prompt_for(backend, case, suffix=""):
     raise ValueError(f"Cannot construct the requested {case.target} tokens with this tokenizer")
 
 
-def summarize(rows, seconds):
+def summarize(rows, seconds, fields=FIELDS):
     good = [r for r in rows if r["status"] == "completed"]
     counts = [r.get("completion_tokens") for r in good]
     result = dict(requests=len(rows), completed=len(good),
@@ -86,7 +86,7 @@ def summarize(rows, seconds):
                   error_rate=1 - len(good) / len(rows), elapsed_s=seconds,
                   successful_requests_per_second=len(good) / seconds,
                   aggregate_tokens_per_second=sum(counts) / seconds if None not in counts else None)
-    for field in FIELDS:
+    for field in fields:
         values = sorted(r[field] for r in good if r.get(field) is not None)
         result[field + "_n"] = len(values)
         result[field + "_median"] = statistics.median(values) if values else None

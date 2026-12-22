@@ -1,0 +1,13 @@
+{
+  "rows": 853548,
+  "test_rows_inferred": 256065,
+  "features": 42,
+  "mae_h": 10.9566,
+  "r2": 0.983,
+  "parity_rows": 10000,
+  "mean_abs_h": 8.001828192508942e-06,
+  "max_abs_h": 0.00014648437490905053,
+  "above_0_01_h": 0,
+  "above_1_h": 0,
+  "first100_max_abs_h": 4.8828125045474735e-05
+}
